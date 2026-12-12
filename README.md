@@ -4,7 +4,7 @@
 
 🔗 **Live demo:** https://kranimo.github.io/financehub/
 
-FinanceHub was a bilingual (EN / TR) personal-finance website for ordinary people in Turkey and abroad. It started as a small Flask app, grew into a static learning site with 60+ lessons and free calculators, and finally became a daily economy and markets news site with an automated news-writing robot.
+FinanceHub was a bilingual (EN / TR) personal-finance website for ordinary people in Turkey and abroad. It started as a small Flask app, grew into a static learning site with 60 lessons and free calculators, and finally became a daily economy and markets news site with an automated news-writing robot.
 
 > **Status: archived.** The project is no longer maintained. This repository holds the final version (v4.1, October 2026) so the code and design stay available. Earlier versions are in the commit history.
 
@@ -13,7 +13,7 @@ FinanceHub was a bilingual (EN / TR) personal-finance website for ordinary peopl
 ## Features
 
 - **Daily news front page:** lead story, headline lists, section bar (economy, markets, central banks…) and a top strip with the date and live **TCMB** (Central Bank of the Republic of Türkiye) exchange rates.
-- **60+ bilingual lessons** on budgeting, saving, credit, loans, mortgages, inflation, investing basics, ETFs, bonds and retirement, with a searchable, filterable lessons page.
+- **60 bilingual lessons** on budgeting, saving, credit, loans, mortgages, inflation, investing basics, ETFs, bonds and retirement, with a searchable, filterable lessons page.
 - **Free calculators:** 50/30/20 budget, compound interest, emergency fund and loan payment, with a Tools hub and related-tool blocks inside lessons.
 - **English ↔ Türkçe switch** on every page, plus light/dark theme.
 - **Admin panels** (Firebase Auth + Firestore) to write, edit, publish, hide and delete lessons and news stories.
@@ -36,7 +36,7 @@ FinanceHub was a bilingual (EN / TR) personal-finance website for ordinary peopl
 ```
 index.html            news front page
 news/                 news archive and article pages
-lessons/  topic/      lessons list and 60+ lesson pages
+lessons/  topic/      lessons list and 60 lesson pages
 tools/                calculators
 admin/                lesson and news admin panels (login required)
 about/ blog/ contact/ privacy/ terms/ login/
