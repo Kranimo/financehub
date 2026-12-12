@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add("js");
+    var saved = null;
+    try { saved = localStorage.getItem("finlearn_theme"); } catch (e) {}
+    if (saved !== "dark" && saved !== "light") {
+      saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    d.setAttribute("data-theme", saved);
+    var lang = null;
+    try { lang = localStorage.getItem("finlearn_lang"); } catch (e) {}
+    lang = lang === "tr" ? "tr" : "en";
+    d.setAttribute("data-lang", lang);
+    d.setAttribute("lang", lang);
+    try {
+      if (!sessionStorage.getItem("fh_intro_seen") && !/^\/financehub\/(admin|login)(\/|$)/.test(location.pathname) && !/Googlebot|Mediapartners-Google|AdsBot-Google|bingbot/i.test(navigator.userAgent)) {
+        d.classList.add("fh-intro-on");
+        setTimeout(function () { if (!window.__fhIntro) d.classList.remove("fh-intro-on"); }, 3000);
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-adsense-account" content="ca-pub-3031353487076105">
+<title data-en="50/30/20 Budget Calculator | FinanceHub" data-tr="50/30/20 Bütçe Hesaplayıcı | FinanceHub">50/30/20 Budget Calculator | FinanceHub</title>
+<meta name="description" content="Split your income into needs, wants and savings, and compare it with your own plan.">
+<meta name="theme-color" content="#f2f5f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#061a1e" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/financehub/static/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/financehub/static/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/financehub/static/favicon/apple-touch-icon.png">
+<link rel="shortcut icon" href="/financehub/static/favicon/favicon.ico">
+<link rel="preload" href="/financehub/static/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/financehub/static/fonts/Baleday.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="/financehub/static/icons/phosphor.css">
+<link rel="stylesheet" href="/financehub/static/css/site.css">
+<link rel="stylesheet" href="/financehub/static/css/intro.css">
+<link rel="stylesheet" href="/financehub/static/css/v3.css">
+<script type="text/plain" data-fh-ads async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3031353487076105" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main"><span class="lang-en">Skip to content</span><span class="lang-tr">İçeriğe geç</span></a>
+<div class="topbar"><div class="container"><span class="tb-date" data-today></span><ul class="tb-rates" data-rates aria-label="Exchange rates (TCMB)"></ul><span class="tb-note"><span class="lang-en">Updated every morning</span><span class="lang-tr">Her sabah güncellenir</span></span></div></div>
+<header class="site-header">
+  <div class="container">
+    <a class="wordmark" href="/financehub/" aria-label="FinanceHub">FinanceHub</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/financehub/news/"><span class="lang-en">News</span><span class="lang-tr">Haberler</span></a><a href="/financehub/lessons"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span></a><a href="/financehub/tools" class="active" aria-current="page"><span class="lang-en">Tools</span><span class="lang-tr">Araçlar</span></a><a href="/financehub/about"><span class="lang-en">About Us</span><span class="lang-tr">Hakkımızda</span></a>
+      
+      <a href="https://discord.gg/financehub" target="_blank" rel="noopener"><span class="lang-en">Discord</span><span class="lang-tr">Discord</span><span class="sr-only"><span class="lang-en"> (opens in a new tab)</span><span class="lang-tr"> (yeni sekmede açılır)</span></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+    </nav>
+    <div class="header-actions">
+      <span id="nav-auth-slot"></span>
+      <button id="lang-toggle" class="icon-btn" type="button" aria-label="Türkçeye geç"><i class="ph ph-globe-simple" aria-hidden="true"></i><span class="lang-code">TR</span></button>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch theme"><i class="ph ph-moon" aria-hidden="true"></i></button>
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><i class="ph ph-list" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<nav class="section-nav" aria-label="News sections"><div class="container"><a href="/financehub/news/"><span class="lang-en">Latest</span><span class="lang-tr">Son haberler</span></a><a href="/financehub/news/?cat=economy"><span class="lang-en">Economy</span><span class="lang-tr">Ekonomi</span></a><a href="/financehub/news/?cat=markets"><span class="lang-en">Markets</span><span class="lang-tr">Piyasalar</span></a><a href="/financehub/news/?cat=central-banks"><span class="lang-en">Central banks</span><span class="lang-tr">Merkez bankaları</span></a><a href="/financehub/news/?cat=turkey"><span class="lang-en">Turkey</span><span class="lang-tr">Türkiye</span></a><a href="/financehub/news/?cat=world"><span class="lang-en">World</span><span class="lang-tr">Dünya</span></a><a href="/financehub/news/?cat=personal-finance"><span class="lang-en">Personal finance</span><span class="lang-tr">Kişisel finans</span></a><span class="sn-sep" aria-hidden="true"></span><a href="/financehub/lessons"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span></a><a href="/financehub/tools"><span class="lang-en">Tools</span><span class="lang-tr">Araçlar</span></a></div></nav>
+<nav id="mobile-menu" class="mobile-menu" aria-label="Mobile">
+  <a href="/financehub/"><span class="lang-en">Home</span><span class="lang-tr">Anasayfa</span><i class="ph ph-caret-right" aria-hidden="true"></i></a>
+  <a href="/financehub/news/"><span class="lang-en">News</span><span class="lang-tr">Haberler</span><i class="ph ph-caret-right" aria-hidden="true"></i></a><a href="/financehub/lessons"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span><i class="ph ph-caret-right" aria-hidden="true"></i></a><a href="/financehub/tools" class="active" aria-current="page"><span class="lang-en">Tools</span><span class="lang-tr">Araçlar</span><i class="ph ph-caret-right" aria-hidden="true"></i></a><a href="/financehub/about"><span class="lang-en">About Us</span><span class="lang-tr">Hakkımızda</span><i class="ph ph-caret-right" aria-hidden="true"></i></a>
+  
+  <a href="https://discord.gg/financehub" target="_blank" rel="noopener"><span class="lang-en">Discord</span><span class="lang-tr">Discord</span><span class="sr-only"><span class="lang-en"> (opens in a new tab)</span><span class="lang-tr"> (yeni sekmede açılır)</span></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+</nav>
+
+<aside id="ad-sidebar" aria-label="Advertisement" hidden>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-3031353487076105"
+       data-ad-slot="7295188541"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</aside>
+
+<main id="main">
+  <section class="page-intro">
+    <div class="container">
+      <h1 class="enter"><span class="lang-en">50/30/20 Budget Calculator</span><span class="lang-tr">50/30/20 Bütçe Hesaplayıcı</span></h1>
+      <p class="enter" style="--i:1"><span class="lang-en">Split your income into needs, wants and savings, and compare it with your own plan.</span><span class="lang-tr">Gelirinizi ihtiyaç, istek ve birikime bölün ve kendi planınızla karşılaştırın.</span></p>
+    </div>
+  </section>
+
+  <section class="calc-section" aria-label="50/30/20 Budget Calculator">
+    <div class="container">
+      <div class="calc" data-calc="budget">
+        <form class="calc-form" novalidate>
+          <h2 class="calc-h"><span class="lang-en">Your numbers</span><span class="lang-tr">Rakamlarınız</span></h2>
+          <div class="field">
+            <label for="f-income"><span class="lang-en">Monthly income after tax</span><span class="lang-tr">Vergi sonrası aylık gelir</span></label>
+            <input type="number" id="f-income" name="income" inputmode="decimal" min="0" step="any" value="2000">
+            
+          </div>
+          <div class="field">
+            <label for="f-needs"><span class="lang-en">Your planned needs (optional)</span><span class="lang-tr">Planladığınız ihtiyaçlar (isteğe bağlı)</span></label>
+            <input type="number" id="f-needs" name="needs" inputmode="decimal" min="0" step="any" aria-describedby="f-needs-h">
+            <p class="help" id="f-needs-h"><span class="lang-en">Rent, groceries, bills, transport, insurance, minimum debt payments.</span><span class="lang-tr">Kira, market, faturalar, ulaşım, sigorta, asgari borç ödemeleri.</span></p>
+          </div>
+          <div class="field">
+            <label for="f-wants"><span class="lang-en">Your planned wants (optional)</span><span class="lang-tr">Planladığınız istekler (isteğe bağlı)</span></label>
+            <input type="number" id="f-wants" name="wants" inputmode="decimal" min="0" step="any" aria-describedby="f-wants-h">
+            <p class="help" id="f-wants-h"><span class="lang-en">Eating out, hobbies, streaming, trips.</span><span class="lang-tr">Dışarıda yemek, hobiler, dijital yayınlar, geziler.</span></p>
+          </div>
+          <div class="field">
+            <label for="f-save"><span class="lang-en">Your planned savings or debt repayment (optional)</span><span class="lang-tr">Planladığınız birikim veya borç ödemesi (isteğe bağlı)</span></label>
+            <input type="number" id="f-save" name="save" inputmode="decimal" min="0" step="any">
+            
+          </div>
+          <div class="field">
+            <label for="cur"><span class="lang-en">Currency symbol (optional)</span><span class="lang-tr">Para birimi simgesi (isteğe bağlı)</span></label>
+            <select id="cur" name="cur"><option value="">–</option><option value="₺">₺</option><option value="$">$</option><option value="€">€</option><option value="£">£</option></select>
+          </div>
+        </form>
+        <div class="calc-out" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="legal">
+    <div class="container">
+      <h2><span class="lang-en">How it works</span><span class="lang-tr">Nasıl çalışır</span></h2>
+      <p><span class="lang-en">The 50/30/20 rule is a simple guideline: about 50 percent of your after-tax income for needs, 30 percent for wants, and 20 percent for savings or paying down debt. Enter your income to see the three amounts. If you also enter your own planned amounts, the table shows how they compare with the guideline.</span><span class="lang-tr">50/30/20 kuralı basit bir ölçüttür: vergi sonrası gelirinizin yaklaşık yüzde 50'si ihtiyaçlara, yüzde 30'u isteklere ve yüzde 20'si birikime veya borç ödemeye. Üç tutarı görmek için gelirinizi girin. Kendi planlanan tutarlarınızı da girerseniz tablo bunların ölçütle nasıl karşılaştığını gösterir.</span></p>
+      <h2><span class="lang-en">An example</span><span class="lang-tr">Bir örnek</span></h2>
+      <p><span class="lang-en">With 2,000 units of income after tax, the guideline suggests about 1,000 for needs, 600 for wants, and 400 for savings or debt repayment.</span><span class="lang-tr">Vergi sonrası 2.000 birimlik gelirde ölçüt, ihtiyaçlar için yaklaşık 1.000, istekler için 600 ve birikim veya borç ödeme için 400 birim önerir.</span></p>
+      <h2><span class="lang-en">Things to keep in mind</span><span class="lang-tr">Aklınızda bulunsun</span></h2>
+      <ul>
+        <li><span class="lang-en">It is a starting point, not a rule. In an expensive city, needs can take more than half of your income, and that is normal.</span><span class="lang-tr">Bu bir başlangıç noktasıdır, kural değil. Pahalı bir şehirde ihtiyaçlar gelirin yarısından fazlasını alabilir ve bu normaldir.</span></li>
+        <li><span class="lang-en">Sorting a cost into needs or wants is a personal judgement. Be honest about which is which.</span><span class="lang-tr">Bir gideri ihtiyaç veya istek olarak ayırmak kişisel bir değerlendirmedir. Hangisinin hangisi olduğu konusunda dürüst olun.</span></li>
+        <li><span class="lang-en">Use the result to notice patterns, then adjust the percentages to fit your situation.</span><span class="lang-tr">Sonucu örüntüleri fark etmek için kullanın, sonra yüzdeleri durumunuza göre ayarlayın.</span></li>
+      </ul>
+      <h2><span class="lang-en">Related lessons</span><span class="lang-tr">İlgili dersler</span></h2>
+      <ul><li><a href="/financehub/topic/what-is-the-50-30-20-rule"><span class="lang-en">What is the 50/30/20 rule?</span><span class="lang-tr">50/30/20 kuralı nedir?</span></a></li><li><a href="/financehub/topic/how-to-create-a-budget"><span class="lang-en">How to create a budget</span><span class="lang-tr">Bütçe nasıl oluşturulur?</span></a></li><li><a href="/financehub/topic/how-can-i-reduce-my-monthly-expenses"><span class="lang-en">How can I reduce my monthly expenses?</span><span class="lang-tr">Aylık giderlerimi nasıl azaltabilirim?</span></a></li><li><a href="/financehub/topic/how-much-should-i-save-each-month"><span class="lang-en">How much should I save each month?</span><span class="lang-tr">Her ay ne kadar tasarruf etmeliyim?</span></a></li></ul>
+      <aside class="lesson-note"><i class="ph ph-warning-circle" aria-hidden="true"></i><p><span class="lang-en">This calculator is an illustration for learning. It is not financial, tax or legal advice and it does not predict what will happen to your money. Everything you type stays in your browser: nothing is sent or saved. <a href="/financehub/terms">Read the full disclaimer</a>.</span><span class="lang-tr">Bu hesaplayıcı öğrenmek için bir gösterimdir. Finansal, vergi veya hukuki tavsiye değildir ve paranıza ne olacağını tahmin etmez. Yazdığınız her şey tarayıcınızda kalır: hiçbir şey gönderilmez veya kaydedilmez. <a href="/financehub/terms">Sorumluluk reddinin tamamını okuyun</a>.</span></p></aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <a class="wordmark" href="/financehub/">FinanceHub</a>
+      <p class="disclaimer"><span class="lang-en">FinanceHub publishes finance news and general information. It is not financial, investment, tax or legal advice, and we are not licensed financial advisors. Investing involves risk, including loss of money. <a href="/financehub/terms">Read the full disclaimer</a>.</span><span class="lang-tr">FinanceHub finans haberleri ve genel bilgiler yayımlar. Finansal, yatırım, vergi veya hukuki tavsiye değildir ve lisanslı finansal danışman değiliz. Yatırım, para kaybı dahil risk içerir. <a href="/financehub/terms">Sorumluluk reddinin tamamını okuyun</a>.</span></p>
+    </div>
+    <nav class="footer-lessons" aria-labelledby="fl-h"><h2 id="fl-h"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span></h2><ul><li><a href="/financehub/topic/stocks"><span class="lang-en">How Stocks Work</span><span class="lang-tr">Hisse Senetleri Nasıl Çalışır</span></a></li><li><a href="/financehub/topic/bonds"><span class="lang-en">Bonds Explained</span><span class="lang-tr">Tahviller Açıklandı</span></a></li><li><a href="/financehub/topic/etfs"><span class="lang-en">ETFs &amp; Mutual Funds</span><span class="lang-tr">ETF'ler ve Yatırım Fonları</span></a></li><li><a href="/financehub/topic/investing-basics"><span class="lang-en">Investing Fundamentals</span><span class="lang-tr">Yatırımın Temelleri</span></a></li><li><a href="/financehub/topic/budgeting"><span class="lang-en">Budgeting Basics</span><span class="lang-tr">Bütçeleme Temelleri</span></a></li><li><a href="/financehub/topic/saving"><span class="lang-en">Saving &amp; Emergency Funds</span><span class="lang-tr">Tasarruf ve Acil Durum Fonları</span></a></li><li><a href="/financehub/topic/credit"><span class="lang-en">Credit &amp; Debt</span><span class="lang-tr">Kredi ve Borç</span></a></li><li><a href="/financehub/topic/retirement"><span class="lang-en">Retirement Planning</span><span class="lang-tr">Emeklilik Planlaması</span></a></li><li><a href="/financehub/topic/risk"><span class="lang-en">Risk &amp; Reward</span><span class="lang-tr">Risk ve Getiri</span></a></li><li><a href="/financehub/topic/economy"><span class="lang-en">The Economy &amp; Your Money</span><span class="lang-tr">Ekonomi ve Paranız</span></a></li></ul></nav>
+    <nav class="footer-links" aria-label="Footer"><a href="/financehub/"><span class="lang-en">Home</span><span class="lang-tr">Anasayfa</span></a><a href="/financehub/news/"><span class="lang-en">News</span><span class="lang-tr">Haberler</span></a><a href="/financehub/lessons"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span></a><a href="/financehub/tools" class="active" aria-current="page"><span class="lang-en">Tools</span><span class="lang-tr">Araçlar</span></a><a href="/financehub/about"><span class="lang-en">About Us</span><span class="lang-tr">Hakkımızda</span></a><a href="https://discord.gg/financehub" target="_blank" rel="noopener">Discord<span class="sr-only"><span class="lang-en"> (opens in a new tab)</span><span class="lang-tr"> (yeni sekmede açılır)</span></span></a><a href="/financehub/privacy"><span class="lang-en">Privacy &amp; Cookies</span><span class="lang-tr">Gizlilik ve Çerezler</span></a><a href="/financehub/terms"><span class="lang-en">Terms &amp; Disclaimer</span><span class="lang-tr">Koşullar ve Sorumluluk Reddi</span></a><a href="/financehub/contact"><span class="lang-en">Contact</span><span class="lang-tr">İletişim</span></a></nav>
+  </div>
+</footer>
+
+
+<div id="music-player" role="group" aria-label="Background music">
+  <button id="music-prev" type="button" aria-label="Previous track"><i class="ph ph-skip-back" aria-hidden="true"></i></button>
+  <button id="music-play" type="button" aria-label="Play background music"><i class="ph ph-play" aria-hidden="true"></i></button>
+  <button id="music-next" type="button" aria-label="Next track"><i class="ph ph-skip-forward" aria-hidden="true"></i></button>
+  <span id="music-track" aria-hidden="true">m1</span>
+</div>
+<script src="/financehub/static/js/music.js"></script>
+
+<script src="/financehub/static/js/firebase-config.js"></script>
+<script type="module" src="/financehub/static/js/auth.js"></script>
+<script src="/financehub/static/js/calculators.js" defer></script>
+<script src="/financehub/static/js/lang.js"></script>
+<script src="/financehub/static/js/theme.js"></script>
+<script src="/financehub/static/js/consent.js"></script>
+<script src="/financehub/static/js/ui.js"></script>
+<script src="/financehub/static/js/intro.js"></script>
+<script src="/financehub/static/js/v3.js" defer></script>
+</body>
+</html>

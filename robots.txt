@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login
+
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://financehub.company/sitemap.xml

@@ -1,0 +1,53 @@
+<main id="main" class="news-page">
+  <div data-view="archive">
+    <div class="container front-grid archive-grid">
+      <div class="front-main">
+        <header class="archive-head">
+          <h1 id="archive-title"><span class="lang-en">Latest news</span><span class="lang-tr">Son haberler</span></h1>
+          <p id="archive-sub"><span class="lang-en">Economy, markets and central bank news, with links to every source.</span><span class="lang-tr">Ekonomi, piyasa ve merkez bankası haberleri; her kaynağa bağlantıyla.</span></p>
+        </header>
+        <ol id="news-list" class="row-list" aria-live="polite" aria-busy="true"><li class="row-item sk-card"></li><li class="row-item sk-card"></li><li class="row-item sk-card"></li></ol>
+        <p class="news-more"><button type="button" class="btn btn-ghost" id="news-more" hidden><span class="lang-en">Load more</span><span class="lang-tr">Daha fazla yükle</span></button></p>
+      </div>
+      <aside class="front-side" aria-label="Sections">
+        <section class="side-card" aria-labelledby="sec-h">
+          <h2 id="sec-h"><span class="lang-en">Sections</span><span class="lang-tr">Bölümler</span></h2>
+          <ul class="side-links" id="section-links"></ul>
+        </section>
+        <section class="side-card side-learn" aria-labelledby="learn-title">
+          <h2 id="learn-title"><span class="lang-en">New to finance?</span><span class="lang-tr">Finansa yeni misiniz?</span></h2>
+          <p><span class="lang-en">Short lessons explain the terms you see in the news.</span><span class="lang-tr">Kısa dersler, haberlerde gördüğünüz terimleri açıklar.</span></p>
+          <a class="btn btn-primary" href="/lessons"><span class="lang-en">View lessons</span><span class="lang-tr">Dersleri görüntüle</span></a>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <div data-view="article" hidden>
+    <div class="container front-grid article-grid">
+      <article id="news-article" class="news-article" aria-live="polite"></article>
+      <aside class="front-side" aria-labelledby="more-h">
+        <section class="side-card">
+          <h2 id="more-h"><span class="lang-en">Latest news</span><span class="lang-tr">Son haberler</span></h2>
+          <ol id="article-side" class="side-headlines"></ol>
+        </section>
+        <section class="side-card side-learn">
+          <h2><span class="lang-en">New to finance?</span><span class="lang-tr">Finansa yeni misiniz?</span></h2>
+          <p><span class="lang-en">Short lessons explain the terms you see in the news.</span><span class="lang-tr">Kısa dersler, haberlerde gördüğünüz terimleri açıklar.</span></p>
+          <a class="btn btn-primary" href="/lessons"><span class="lang-en">View lessons</span><span class="lang-tr">Dersleri görüntüle</span></a>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <div data-view="missing" hidden>
+    <div class="container">
+      <div class="missing-card">
+        <i class="ph ph-newspaper" aria-hidden="true"></i>
+        <h1><span class="lang-en">This story isn't available</span><span class="lang-tr">Bu haber mevcut değil</span></h1>
+        <p><span class="lang-en">It may have been removed or the link is wrong.</span><span class="lang-tr">Kaldırılmış olabilir veya bağlantı hatalı.</span></p>
+        <a class="btn btn-primary" href="/news/"><span class="lang-en">Latest news</span><span class="lang-tr">Son haberler</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</main>

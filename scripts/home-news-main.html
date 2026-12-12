@@ -1,0 +1,44 @@
+<main id="main" class="front">
+  <h1 class="sr-only"><span class="lang-en">FinanceHub: daily finance news</span><span class="lang-tr">FinanceHub: günlük finans haberleri</span></h1>
+  <div class="container front-grid">
+    <div class="front-main">
+      <section aria-labelledby="top-h">
+        <h2 class="front-label" id="top-h"><span class="lang-en">Top stories</span><span class="lang-tr">Öne çıkan haberler</span></h2>
+        <div id="front-top" class="front-top" aria-live="polite" aria-busy="true">
+          <div class="news-card news-card--lead sk-card"></div>
+          <div class="front-top-list"><div class="top-item sk-card"></div><div class="top-item sk-card"></div><div class="top-item sk-card"></div></div>
+        </div>
+      </section>
+
+      <section class="front-latest" aria-labelledby="latest-h">
+        <div class="front-head">
+          <h2 class="front-label" id="latest-h"><span class="lang-en">Latest news</span><span class="lang-tr">Son haberler</span></h2>
+          <a class="news-all" href="/news/"><span class="lang-en">All news</span><span class="lang-tr">Tüm haberler</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <ol id="front-latest" class="row-list"></ol>
+      </section>
+      <noscript><p class="news-empty">Turn on JavaScript to see today's news.</p></noscript>
+    </div>
+
+    <aside class="front-side" aria-label="Markets and guides">
+      <section class="side-card" aria-labelledby="rates-title">
+        <h2 id="rates-title"><span class="lang-en">Exchange rates</span><span class="lang-tr">Döviz kurları</span></h2>
+        <div id="rates-body" aria-live="polite"><p class="rates-note"><span class="lang-en">Loading today's rates…</span><span class="lang-tr">Günün kurları yükleniyor…</span></p></div>
+      </section>
+      <section class="side-card side-learn" aria-labelledby="learn-title">
+        <h2 id="learn-title"><span class="lang-en">New to finance?</span><span class="lang-tr">Finansa yeni misiniz?</span></h2>
+        <p><span class="lang-en">Short lessons that explain the terms you see in the news, from inflation to interest rates.</span><span class="lang-tr">Haberlerde gördüğünüz terimleri, enflasyondan faiz oranlarına kadar açıklayan kısa dersler.</span></p>
+        <a class="btn btn-primary" href="/lessons"><i class="ph ph-book-open-text" aria-hidden="true"></i><span class="lang-en">View lessons</span><span class="lang-tr">Dersleri görüntüle</span></a>
+      </section>
+      <section class="side-card" aria-labelledby="tools-title">
+        <h2 id="tools-title"><span class="lang-en">Money calculators</span><span class="lang-tr">Para hesaplayıcıları</span></h2>
+        <ul class="side-links">
+          <li><a href="/tools/loan-payment"><span class="lang-en">Loan payment</span><span class="lang-tr">Kredi ödemesi</span></a></li>
+          <li><a href="/tools/compound-interest"><span class="lang-en">Compound growth</span><span class="lang-tr">Bileşik getiri</span></a></li>
+          <li><a href="/tools/budget-50-30-20"><span class="lang-en">50/30/20 budget</span><span class="lang-tr">50/30/20 bütçe</span></a></li>
+          <li><a href="/tools/emergency-fund"><span class="lang-en">Emergency fund</span><span class="lang-tr">Acil durum fonu</span></a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</main>

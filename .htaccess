@@ -1,0 +1,5 @@
+# Never serve the news robot, build scripts, docs or git data, even if they are uploaded by mistake.
+RedirectMatch 404 ^/(bot|scripts|docs|\.git)(/|$)
+<FilesMatch "^\.(git|env)">
+  Require all denied
+</FilesMatch>

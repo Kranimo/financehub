@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add("js");
+    var saved = null;
+    try { saved = localStorage.getItem("finlearn_theme"); } catch (e) {}
+    if (saved !== "dark" && saved !== "light") {
+      saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    d.setAttribute("data-theme", saved);
+    var lang = null;
+    try { lang = localStorage.getItem("finlearn_lang"); } catch (e) {}
+    lang = lang === "tr" ? "tr" : "en";
+    d.setAttribute("data-lang", lang);
+    d.setAttribute("lang", lang);
+    try {
+      if (!sessionStorage.getItem("fh_intro_seen") && !/^\/financehub\/(admin|login)(\/|$)/.test(location.pathname) && !/Googlebot|Mediapartners-Google|AdsBot-Google|bingbot/i.test(navigator.userAgent)) {
+        d.classList.add("fh-intro-on");
+        setTimeout(function () { if (!window.__fhIntro) d.classList.remove("fh-intro-on"); }, 3000);
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-adsense-account" content="ca-pub-3031353487076105">
+<title data-en="Emergency Fund Calculator | FinanceHub" data-tr="Acil Durum Fonu Hesaplayıcı | FinanceHub">Emergency Fund Calculator | FinanceHub</title>
+<meta name="description" content="Work out a target for your emergency fund and how long it could take to reach it.">
+<meta name="theme-color" content="#f2f5f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#061a1e" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/financehub/static/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/financehub/static/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/financehub/static/favicon/apple-touch-icon.png">
+<link rel="shortcut icon" href="/financehub/static/favicon/favicon.ico">
+<link rel="preload" href="/financehub/static/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/financehub/static/fonts/Baleday.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="/financehub/static/icons/phosphor.css">
+<link rel="stylesheet" href="/financehub/static/css/site.css">
+<link rel="stylesheet" href="/financehub/static/css/intro.css">
+<link rel="stylesheet" href="/financehub/static/css/v3.css">
+<script type="text/plain" data-fh-ads async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3031353487076105" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main"><span class="lang-en">Skip to content</span><span class="lang-tr">İçeriğe geç</span></a>
+<div class="topbar"><div class="container"><span class="tb-date" data-today></span><ul class="tb-rates" data-rates aria-label="Exchange rates (TCMB)"></ul><span class="tb-note"><span class="lang-en">Updated every morning</span><span class="lang-tr">Her sabah güncellenir</span></span></div></div>
+<header class="site-header">
+  <div class="container">
+    <a class="wordmark" href="/financehub/" aria-label="FinanceHub">FinanceHub</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/financehub/news/"><span class="lang-en">News</span><span class="lang-tr">Haberler</span></a><a href="/financehub/lessons"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span></a><a href="/financehub/tools" class="active" aria-current="page"><span class="lang-en">Tools</span><span class="lang-tr">Araçlar</span></a><a href="/financehub/about"><span class="lang-en">About Us</span><span class="lang-tr">Hakkımızda</span></a>
+      
+      <a href="https://discord.gg/financehub" target="_blank" rel="noopener"><span class="lang-en">Discord</span><span class="lang-tr">Discord</span><span class="sr-only"><span class="lang-en"> (opens in a new tab)</span><span class="lang-tr"> (yeni sekmede açılır)</span></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+    </nav>
+    <div class="header-actions">
+      <span id="nav-auth-slot"></span>
+      <button id="lang-toggle" class="icon-btn" type="button" aria-label="Türkçeye geç"><i class="ph ph-globe-simple" aria-hidden="true"></i><span class="lang-code">TR</span></button>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch theme"><i class="ph ph-moon" aria-hidden="true"></i></button>
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><i class="ph ph-list" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<nav class="section-nav" aria-label="News sections"><div class="container"><a href="/financehub/news/"><span class="lang-en">Latest</span><span class="lang-tr">Son haberler</span></a><a href="/financehub/news/?cat=economy"><span class="lang-en">Economy</span><span class="lang-tr">Ekonomi</span></a><a href="/financehub/news/?cat=markets"><span class="lang-en">Markets</span><span class="lang-tr">Piyasalar</span></a><a href="/financehub/news/?cat=central-banks"><span class="lang-en">Central banks</span><span class="lang-tr">Merkez bankaları</span></a><a href="/financehub/news/?cat=turkey"><span class="lang-en">Turkey</span><span class="lang-tr">Türkiye</span></a><a href="/financehub/news/?cat=world"><span class="lang-en">World</span><span class="lang-tr">Dünya</span></a><a href="/financehub/news/?cat=personal-finance"><span class="lang-en">Personal finance</span><span class="lang-tr">Kişisel finans</span></a><span class="sn-sep" aria-hidden="true"></span><a href="/financehub/lessons"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span></a><a href="/financehub/tools"><span class="lang-en">Tools</span><span class="lang-tr">Araçlar</span></a></div></nav>
+<nav id="mobile-menu" class="mobile-menu" aria-label="Mobile">
+  <a href="/financehub/"><span class="lang-en">Home</span><span class="lang-tr">Anasayfa</span><i class="ph ph-caret-right" aria-hidden="true"></i></a>
+  <a href="/financehub/news/"><span class="lang-en">News</span><span class="lang-tr">Haberler</span><i class="ph ph-caret-right" aria-hidden="true"></i></a><a href="/financehub/lessons"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span><i class="ph ph-caret-right" aria-hidden="true"></i></a><a href="/financehub/tools" class="active" aria-current="page"><span class="lang-en">Tools</span><span class="lang-tr">Araçlar</span><i class="ph ph-caret-right" aria-hidden="true"></i></a><a href="/financehub/about"><span class="lang-en">About Us</span><span class="lang-tr">Hakkımızda</span><i class="ph ph-caret-right" aria-hidden="true"></i></a>
+  
+  <a href="https://discord.gg/financehub" target="_blank" rel="noopener"><span class="lang-en">Discord</span><span class="lang-tr">Discord</span><span class="sr-only"><span class="lang-en"> (opens in a new tab)</span><span class="lang-tr"> (yeni sekmede açılır)</span></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+</nav>
+
+<aside id="ad-sidebar" aria-label="Advertisement" hidden>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-3031353487076105"
+       data-ad-slot="7295188541"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</aside>
+
+<main id="main">
+  <section class="page-intro">
+    <div class="container">
+      <h1 class="enter"><span class="lang-en">Emergency Fund Calculator</span><span class="lang-tr">Acil Durum Fonu Hesaplayıcı</span></h1>
+      <p class="enter" style="--i:1"><span class="lang-en">Work out a target for your emergency fund and how long it could take to reach it.</span><span class="lang-tr">Acil durum fonunuz için bir hedef belirleyin ve ona ulaşmanın ne kadar sürebileceğini görün.</span></p>
+    </div>
+  </section>
+
+  <section class="calc-section" aria-label="Emergency Fund Calculator">
+    <div class="container">
+      <div class="calc" data-calc="emergency">
+        <form class="calc-form" novalidate>
+          <h2 class="calc-h"><span class="lang-en">Your numbers</span><span class="lang-tr">Rakamlarınız</span></h2>
+          <div class="field">
+            <label for="f-housing"><span class="lang-en">Housing: rent or mortgage</span><span class="lang-tr">Konut: kira veya konut kredisi</span></label>
+            <input type="number" id="f-housing" name="housing" inputmode="decimal" min="0" step="any" value="600">
+            
+          </div>
+          <div class="field">
+            <label for="f-food"><span class="lang-en">Food and groceries</span><span class="lang-tr">Yiyecek ve market</span></label>
+            <input type="number" id="f-food" name="food" inputmode="decimal" min="0" step="any" value="250">
+            
+          </div>
+          <div class="field">
+            <label for="f-transport"><span class="lang-en">Transport</span><span class="lang-tr">Ulaşım</span></label>
+            <input type="number" id="f-transport" name="transport" inputmode="decimal" min="0" step="any" value="100">
+            
+          </div>
+          <div class="field">
+            <label for="f-debts"><span class="lang-en">Insurance and minimum debt payments</span><span class="lang-tr">Sigorta ve asgari borç ödemeleri</span></label>
+            <input type="number" id="f-debts" name="debts" inputmode="decimal" min="0" step="any" value="150">
+            
+          </div>
+          <div class="field">
+            <label for="f-other"><span class="lang-en">Other essentials, such as utilities and phone</span><span class="lang-tr">Diğer zorunlu giderler, örneğin faturalar ve telefon</span></label>
+            <input type="number" id="f-other" name="other" inputmode="decimal" min="0" step="any" value="150">
+            
+          </div>
+          <div class="field">
+            <label for="f-months"><span class="lang-en">Months of essentials to cover</span><span class="lang-tr">Karşılanacak zorunlu gider ayı</span></label>
+            <select id="f-months" name="months"><option value="3">3</option><option value="4">4</option><option value="6">6</option><option value="9">9</option><option value="12">12</option></select>
+          </div>
+          <div class="field">
+            <label for="f-saved"><span class="lang-en">Saved so far</span><span class="lang-tr">Şimdiye kadar biriken</span></label>
+            <input type="number" id="f-saved" name="saved" inputmode="decimal" min="0" step="any" value="500">
+            
+          </div>
+          <div class="field">
+            <label for="f-saving"><span class="lang-en">What you can save each month</span><span class="lang-tr">Her ay biriktirebileceğiniz tutar</span></label>
+            <input type="number" id="f-saving" name="saving" inputmode="decimal" min="0" step="any" value="150">
+            
+          </div>
+          <div class="field">
+            <label for="cur"><span class="lang-en">Currency symbol (optional)</span><span class="lang-tr">Para birimi simgesi (isteğe bağlı)</span></label>
+            <select id="cur" name="cur"><option value="">–</option><option value="₺">₺</option><option value="$">$</option><option value="€">€</option><option value="£">£</option></select>
+          </div>
+        </form>
+        <div class="calc-out" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="legal">
+    <div class="container">
+      <h2><span class="lang-en">How it works</span><span class="lang-tr">Nasıl çalışır</span></h2>
+      <p><span class="lang-en">Add up the costs you must pay even in a bad month, choose how many months you want to be able to cover, and the calculator multiplies the two to get your target. It then compares the target with what you have saved and estimates how long it takes at your monthly saving amount.</span><span class="lang-tr">Kötü bir ayda bile ödemeniz gereken giderleri toplayın, kaç ayı karşılayabilmek istediğinizi seçin; hesaplayıcı ikisini çarparak hedefinizi bulur. Sonra hedefi biriktirdiğinizle karşılaştırır ve aylık birikim tutarınızla ne kadar süreceğini tahmin eder.</span></p>
+      <h2><span class="lang-en">An example</span><span class="lang-tr">Bir örnek</span></h2>
+      <p><span class="lang-en">With essential costs of 1,250 units a month and a goal of three months, the target is 3,750 units. With 500 saved and 150 put aside every month, it takes about 22 months to reach it.</span><span class="lang-tr">Aylık 1.250 birimlik zorunlu giderle ve üç aylık hedefle hedef 3.750 birimdir. 500 birim birikmiş ve her ay 150 birim ayrılırsa ulaşmak yaklaşık 22 ay sürer.</span></p>
+      <h2><span class="lang-en">Things to keep in mind</span><span class="lang-tr">Aklınızda bulunsun</span></h2>
+      <ul>
+        <li><span class="lang-en">A common guideline is three to six months of essentials. People with irregular income, dependents, or a single household income often choose the higher end.</span><span class="lang-tr">Yaygın bir ölçüt üç ila altı aylık zorunlu giderdir. Düzensiz geliri olanlar, bakmakla yükümlü olduğu kişiler bulunanlar veya hanede tek geliri olanlar çoğunlukla üst sınırı seçer.</span></li>
+        <li><span class="lang-en">Only count essentials. Wants and one-off purchases are not part of this target.</span><span class="lang-tr">Yalnızca zorunlu giderleri sayın. İstekler ve tek seferlik alımlar bu hedefin parçası değildir.</span></li>
+        <li><span class="lang-en">Any amount saved helps. A smaller first target, such as one month, is a fine place to start.</span><span class="lang-tr">Biriken her tutar yardımcı olur. Bir ay gibi daha küçük bir ilk hedef, başlamak için iyi bir yerdir.</span></li>
+      </ul>
+      <h2><span class="lang-en">Related lessons</span><span class="lang-tr">İlgili dersler</span></h2>
+      <ul><li><a href="/financehub/topic/what-is-an-emergency-fund"><span class="lang-en">What is an emergency fund?</span><span class="lang-tr">Acil durum fonu nedir?</span></a></li><li><a href="/financehub/topic/how-much-should-i-have-in-an-emergency-fund"><span class="lang-en">How much should I have in an emergency fund?</span><span class="lang-tr">Acil durum fonunda ne kadar olmalı?</span></a></li><li><a href="/financehub/topic/how-can-i-build-an-emergency-fund"><span class="lang-en">How can I build an emergency fund?</span><span class="lang-tr">Acil durum fonunu nasıl oluşturabilirim?</span></a></li><li><a href="/financehub/topic/how-can-i-stop-living-paycheck-to-paycheck"><span class="lang-en">How can I stop living paycheck to paycheck?</span><span class="lang-tr">Maaştan maaşa yaşamayı nasıl bırakabilirim?</span></a></li></ul>
+      <aside class="lesson-note"><i class="ph ph-warning-circle" aria-hidden="true"></i><p><span class="lang-en">This calculator is an illustration for learning. It is not financial, tax or legal advice and it does not predict what will happen to your money. Everything you type stays in your browser: nothing is sent or saved. <a href="/financehub/terms">Read the full disclaimer</a>.</span><span class="lang-tr">Bu hesaplayıcı öğrenmek için bir gösterimdir. Finansal, vergi veya hukuki tavsiye değildir ve paranıza ne olacağını tahmin etmez. Yazdığınız her şey tarayıcınızda kalır: hiçbir şey gönderilmez veya kaydedilmez. <a href="/financehub/terms">Sorumluluk reddinin tamamını okuyun</a>.</span></p></aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <a class="wordmark" href="/financehub/">FinanceHub</a>
+      <p class="disclaimer"><span class="lang-en">FinanceHub publishes finance news and general information. It is not financial, investment, tax or legal advice, and we are not licensed financial advisors. Investing involves risk, including loss of money. <a href="/financehub/terms">Read the full disclaimer</a>.</span><span class="lang-tr">FinanceHub finans haberleri ve genel bilgiler yayımlar. Finansal, yatırım, vergi veya hukuki tavsiye değildir ve lisanslı finansal danışman değiliz. Yatırım, para kaybı dahil risk içerir. <a href="/financehub/terms">Sorumluluk reddinin tamamını okuyun</a>.</span></p>
+    </div>
+    <nav class="footer-lessons" aria-labelledby="fl-h"><h2 id="fl-h"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span></h2><ul><li><a href="/financehub/topic/stocks"><span class="lang-en">How Stocks Work</span><span class="lang-tr">Hisse Senetleri Nasıl Çalışır</span></a></li><li><a href="/financehub/topic/bonds"><span class="lang-en">Bonds Explained</span><span class="lang-tr">Tahviller Açıklandı</span></a></li><li><a href="/financehub/topic/etfs"><span class="lang-en">ETFs &amp; Mutual Funds</span><span class="lang-tr">ETF'ler ve Yatırım Fonları</span></a></li><li><a href="/financehub/topic/investing-basics"><span class="lang-en">Investing Fundamentals</span><span class="lang-tr">Yatırımın Temelleri</span></a></li><li><a href="/financehub/topic/budgeting"><span class="lang-en">Budgeting Basics</span><span class="lang-tr">Bütçeleme Temelleri</span></a></li><li><a href="/financehub/topic/saving"><span class="lang-en">Saving &amp; Emergency Funds</span><span class="lang-tr">Tasarruf ve Acil Durum Fonları</span></a></li><li><a href="/financehub/topic/credit"><span class="lang-en">Credit &amp; Debt</span><span class="lang-tr">Kredi ve Borç</span></a></li><li><a href="/financehub/topic/retirement"><span class="lang-en">Retirement Planning</span><span class="lang-tr">Emeklilik Planlaması</span></a></li><li><a href="/financehub/topic/risk"><span class="lang-en">Risk &amp; Reward</span><span class="lang-tr">Risk ve Getiri</span></a></li><li><a href="/financehub/topic/economy"><span class="lang-en">The Economy &amp; Your Money</span><span class="lang-tr">Ekonomi ve Paranız</span></a></li></ul></nav>
+    <nav class="footer-links" aria-label="Footer"><a href="/financehub/"><span class="lang-en">Home</span><span class="lang-tr">Anasayfa</span></a><a href="/financehub/news/"><span class="lang-en">News</span><span class="lang-tr">Haberler</span></a><a href="/financehub/lessons"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span></a><a href="/financehub/tools" class="active" aria-current="page"><span class="lang-en">Tools</span><span class="lang-tr">Araçlar</span></a><a href="/financehub/about"><span class="lang-en">About Us</span><span class="lang-tr">Hakkımızda</span></a><a href="https://discord.gg/financehub" target="_blank" rel="noopener">Discord<span class="sr-only"><span class="lang-en"> (opens in a new tab)</span><span class="lang-tr"> (yeni sekmede açılır)</span></span></a><a href="/financehub/privacy"><span class="lang-en">Privacy &amp; Cookies</span><span class="lang-tr">Gizlilik ve Çerezler</span></a><a href="/financehub/terms"><span class="lang-en">Terms &amp; Disclaimer</span><span class="lang-tr">Koşullar ve Sorumluluk Reddi</span></a><a href="/financehub/contact"><span class="lang-en">Contact</span><span class="lang-tr">İletişim</span></a></nav>
+  </div>
+</footer>
+
+
+<div id="music-player" role="group" aria-label="Background music">
+  <button id="music-prev" type="button" aria-label="Previous track"><i class="ph ph-skip-back" aria-hidden="true"></i></button>
+  <button id="music-play" type="button" aria-label="Play background music"><i class="ph ph-play" aria-hidden="true"></i></button>
+  <button id="music-next" type="button" aria-label="Next track"><i class="ph ph-skip-forward" aria-hidden="true"></i></button>
+  <span id="music-track" aria-hidden="true">m1</span>
+</div>
+<script src="/financehub/static/js/music.js"></script>
+
+<script src="/financehub/static/js/firebase-config.js"></script>
+<script type="module" src="/financehub/static/js/auth.js"></script>
+<script src="/financehub/static/js/calculators.js" defer></script>
+<script src="/financehub/static/js/lang.js"></script>
+<script src="/financehub/static/js/theme.js"></script>
+<script src="/financehub/static/js/consent.js"></script>
+<script src="/financehub/static/js/ui.js"></script>
+<script src="/financehub/static/js/intro.js"></script>
+<script src="/financehub/static/js/v3.js" defer></script>
+</body>
+</html>

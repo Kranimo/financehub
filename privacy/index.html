@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add("js");
+    var saved = null;
+    try { saved = localStorage.getItem("finlearn_theme"); } catch (e) {}
+    if (saved !== "dark" && saved !== "light") {
+      saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    d.setAttribute("data-theme", saved);
+    var lang = null;
+    try { lang = localStorage.getItem("finlearn_lang"); } catch (e) {}
+    lang = lang === "tr" ? "tr" : "en";
+    d.setAttribute("data-lang", lang);
+    d.setAttribute("lang", lang);
+    try {
+      if (!sessionStorage.getItem("fh_intro_seen") && !/^\/financehub\/(admin|login)(\/|$)/.test(location.pathname) && !/Googlebot|Mediapartners-Google|AdsBot-Google|bingbot/i.test(navigator.userAgent)) {
+        d.classList.add("fh-intro-on");
+        setTimeout(function () { if (!window.__fhIntro) d.classList.remove("fh-intro-on"); }, 3000);
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-adsense-account" content="ca-pub-3031353487076105">
+<title data-en="Privacy &amp; Cookies | FinanceHub" data-tr="Gizlilik ve Çerezler | FinanceHub">Privacy &amp; Cookies | FinanceHub</title>
+<meta name="description" content="What FinanceHub collects, which cookies it uses, and how to limit them.">
+<meta name="theme-color" content="#f2f5f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#061a1e" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/financehub/static/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/financehub/static/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/financehub/static/favicon/apple-touch-icon.png">
+<link rel="shortcut icon" href="/financehub/static/favicon/favicon.ico">
+<link rel="preload" href="/financehub/static/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/financehub/static/fonts/Baleday.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="/financehub/static/icons/phosphor.css">
+<link rel="stylesheet" href="/financehub/static/css/site.css">
+<link rel="stylesheet" href="/financehub/static/css/intro.css">
+<link rel="stylesheet" href="/financehub/static/css/v3.css">
+</head>
+<body>
+<a class="skip-link" href="#main"><span class="lang-en">Skip to content</span><span class="lang-tr">İçeriğe geç</span></a>
+<div class="topbar"><div class="container"><span class="tb-date" data-today></span><ul class="tb-rates" data-rates aria-label="Exchange rates (TCMB)"></ul><span class="tb-note"><span class="lang-en">Updated every morning</span><span class="lang-tr">Her sabah güncellenir</span></span></div></div>
+<header class="site-header">
+  <div class="container">
+    <a class="wordmark" href="/financehub/" aria-label="FinanceHub">FinanceHub</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/financehub/news/"><span class="lang-en">News</span><span class="lang-tr">Haberler</span></a><a href="/financehub/lessons"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span></a><a href="/financehub/tools"><span class="lang-en">Tools</span><span class="lang-tr">Araçlar</span></a><a href="/financehub/about"><span class="lang-en">About Us</span><span class="lang-tr">Hakkımızda</span></a>
+      
+      <a href="https://discord.gg/financehub" target="_blank" rel="noopener"><span class="lang-en">Discord</span><span class="lang-tr">Discord</span><span class="sr-only"><span class="lang-en"> (opens in a new tab)</span><span class="lang-tr"> (yeni sekmede açılır)</span></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+    </nav>
+    <div class="header-actions">
+      <span id="nav-auth-slot"></span>
+      <button id="lang-toggle" class="icon-btn" type="button" aria-label="Türkçeye geç"><i class="ph ph-globe-simple" aria-hidden="true"></i><span class="lang-code">TR</span></button>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch theme"><i class="ph ph-moon" aria-hidden="true"></i></button>
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><i class="ph ph-list" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<nav class="section-nav" aria-label="News sections"><div class="container"><a href="/financehub/news/"><span class="lang-en">Latest</span><span class="lang-tr">Son haberler</span></a><a href="/financehub/news/?cat=economy"><span class="lang-en">Economy</span><span class="lang-tr">Ekonomi</span></a><a href="/financehub/news/?cat=markets"><span class="lang-en">Markets</span><span class="lang-tr">Piyasalar</span></a><a href="/financehub/news/?cat=central-banks"><span class="lang-en">Central banks</span><span class="lang-tr">Merkez bankaları</span></a><a href="/financehub/news/?cat=turkey"><span class="lang-en">Turkey</span><span class="lang-tr">Türkiye</span></a><a href="/financehub/news/?cat=world"><span class="lang-en">World</span><span class="lang-tr">Dünya</span></a><a href="/financehub/news/?cat=personal-finance"><span class="lang-en">Personal finance</span><span class="lang-tr">Kişisel finans</span></a><span class="sn-sep" aria-hidden="true"></span><a href="/financehub/lessons"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span></a><a href="/financehub/tools"><span class="lang-en">Tools</span><span class="lang-tr">Araçlar</span></a></div></nav>
+<nav id="mobile-menu" class="mobile-menu" aria-label="Mobile">
+  <a href="/financehub/"><span class="lang-en">Home</span><span class="lang-tr">Anasayfa</span><i class="ph ph-caret-right" aria-hidden="true"></i></a>
+  <a href="/financehub/news/"><span class="lang-en">News</span><span class="lang-tr">Haberler</span><i class="ph ph-caret-right" aria-hidden="true"></i></a><a href="/financehub/lessons"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span><i class="ph ph-caret-right" aria-hidden="true"></i></a><a href="/financehub/tools"><span class="lang-en">Tools</span><span class="lang-tr">Araçlar</span><i class="ph ph-caret-right" aria-hidden="true"></i></a><a href="/financehub/about"><span class="lang-en">About Us</span><span class="lang-tr">Hakkımızda</span><i class="ph ph-caret-right" aria-hidden="true"></i></a>
+  
+  <a href="https://discord.gg/financehub" target="_blank" rel="noopener"><span class="lang-en">Discord</span><span class="lang-tr">Discord</span><span class="sr-only"><span class="lang-en"> (opens in a new tab)</span><span class="lang-tr"> (yeni sekmede açılır)</span></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+</nav>
+
+
+<main id="main">
+  <section class="page-intro">
+    <div class="container">
+      <h1 class="enter"><span class="lang-en">Privacy &amp; Cookies</span><span class="lang-tr">Gizlilik ve Çerezler</span></h1>
+      <p class="enter" style="--i:1"><span class="lang-en">What FinanceHub collects, what it does not, and how to limit cookies.</span><span class="lang-tr">FinanceHub'ın neyi topladığı, neyi toplamadığı ve çerezleri nasıl sınırlayabileceğiniz.</span></p>
+    </div>
+  </section>
+
+  <div class="legal">
+    <div class="container">
+      <p class="updated"><strong><span class="lang-en">Last updated:</span><span class="lang-tr">Son güncelleme:</span></strong> 2026-10-07</p>
+
+      <h2 id="summary"><span class="lang-en">The short version</span><span class="lang-tr">Kısaca</span></h2>
+      <ul>
+        <li><span class="lang-en">You can read every story and lesson without an account, a form, or a cookie.</span><span class="lang-tr">Tüm haberleri ve dersleri hesap, form veya çerez olmadan okuyabilirsiniz.</span></li>
+        <li><span class="lang-en">We do not use analytics or tracking tools, and we do not ask for names, email addresses, phone numbers, or payment details.</span><span class="lang-tr">Analiz veya izleme araçları kullanmıyoruz; ad, e-posta adresi, telefon numarası veya ödeme bilgisi istemiyoruz.</span></li>
+        <li><span class="lang-en">Ads from Google AdSense fund the site. By entering the site you accept them, and they may set cookies on your device. You can block cookies in your browser settings.</span><span class="lang-tr">Google AdSense reklamları siteyi finanse eder. Siteye girerek bunları kabul etmiş olursunuz ve cihazınıza çerez yerleştirebilirler. Çerezleri tarayıcı ayarlarınızdan engelleyebilirsiniz.</span></li>
+        <li><span class="lang-en">FinanceHub publishes news and general information. It is not financial advice.</span><span class="lang-tr">FinanceHub haber ve genel bilgi yayımlar. Finansal tavsiye değildir.</span></li>
+      </ul>
+
+      <h2 id="controller"><span class="lang-en">Who is responsible</span><span class="lang-tr">Veri sorumlusu</span></h2>
+      <p><span class="lang-en">FinanceHub (financehub.company) is responsible for the personal data described here. For any privacy question or request, write to <a href="mailto:financehubdestek@gmail.com">financehubdestek@gmail.com</a>.</span><span class="lang-tr">FinanceHub (financehub.company), burada açıklanan kişisel verilerden sorumludur. Gizlilikle ilgili her soru veya talep için <a href="mailto:financehubdestek@gmail.com">financehubdestek@gmail.com</a> adresine yazabilirsiniz.</span></p>
+
+      <h2 id="data"><span class="lang-en">What we collect</span><span class="lang-tr">Neleri topluyoruz</span></h2>
+      <p><span class="lang-en">We collect only what the site needs to work. There is no contact form, newsletter, comment box, or public sign-up.</span><span class="lang-tr">Yalnızca sitenin çalışması için gerekenleri topluyoruz. İletişim formu, bülten, yorum alanı veya herkese açık kayıt yoktur.</span></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Data we collect">
+        <table class="legal-table">
+          <thead><tr>
+            <th scope="col"><span class="lang-en">Data</span><span class="lang-tr">Veri</span></th>
+            <th scope="col"><span class="lang-en">When</span><span class="lang-tr">Ne zaman</span></th>
+            <th scope="col"><span class="lang-en">Why</span><span class="lang-tr">Neden</span></th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="lang-en">Sign-in ID and key</span><span class="lang-tr">Giriş ID'si ve key</span></td>
+              <td><span class="lang-en">Only if you sign in. The ID is handled as an address ending in @financehub.company, not a real email.</span><span class="lang-tr">Yalnızca giriş yaparsanız. ID, gerçek bir e-posta değil, @financehub.company ile biten bir adres olarak işlenir.</span></td>
+              <td><span class="lang-en">To sign you in and keep you signed in.</span><span class="lang-tr">Oturum açmak ve oturumunuzu sürdürmek için.</span></td>
+            </tr>
+            <tr>
+              <td><span class="lang-en">IP address, browser type, pages requested, time</span><span class="lang-tr">IP adresi, tarayıcı türü, istenen sayfalar, zaman</span></td>
+              <td><span class="lang-en">Every visit. Our hosting and Google's Firebase services receive this as part of serving the site.</span><span class="lang-tr">Her ziyarette. Barındırma hizmetimiz ve Google'ın Firebase hizmetleri siteyi sunarken bunu alır.</span></td>
+              <td><span class="lang-en">To deliver the site and keep it secure.</span><span class="lang-tr">Siteyi sunmak ve güvenliğini sağlamak için.</span></td>
+            </tr>
+            <tr>
+              <td><span class="lang-en">Cookie notice</span><span class="lang-tr">Çerez bildirimi</span></td>
+              <td><span class="lang-en">When you accept on the welcome screen. Stored only in your browser.</span><span class="lang-tr">Karşılama ekranında kabul ettiğinizde. Yalnızca tarayıcınızda saklanır.</span></td>
+              <td><span class="lang-en">To remember your acceptance so we do not ask again on every visit.</span><span class="lang-tr">Kabulünüzü hatırlamak, böylece her ziyarette yeniden sormamak.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><span class="lang-en">We never ask for bank, card, brokerage, or government ID details. Please do not send them to us.</span><span class="lang-tr">Banka, kart, aracı kurum veya kimlik bilgilerinizi istemeyiz. Lütfen bize göndermeyin.</span></p>
+
+      <h2 id="third-parties"><span class="lang-en">Third parties</span><span class="lang-tr">Üçüncü taraflar</span></h2>
+      <ul>
+        <li><strong>Google Firebase.</strong> <span class="lang-en">Lessons and sign-in run on Firebase (Authentication and Firestore). Its code loads from Google's servers on each page, so Google receives your IP address and browser details when you visit. This is needed for the site to work, so it does not depend on the cookie banner.</span><span class="lang-tr">Dersler ve oturum açma Firebase (Authentication ve Firestore) üzerinde çalışır. Kodu her sayfada Google sunucularından yüklenir; bu nedenle ziyaret ettiğinizde Google IP adresinizi ve tarayıcı bilgilerinizi alır. Bu, sitenin çalışması için gereklidir ve çerez bandına bağlı değildir.</span></li>
+        <li><strong>Google AdSense.</strong> <span class="lang-en">Used to show ads that fund the site. It loads on the home page, the About page and the lesson pages once you have accepted on the welcome screen. It does not load on sign-in or admin pages. Google may set cookies and process data under its own policy (<a href="https://policies.google.com/technologies/ads" rel="noopener" target="_blank">how Google uses data in ads<span class="sr-only"> (opens in a new tab)</span></a>).</span><span class="lang-tr">Siteyi finanse eden reklamları göstermek için kullanılır. Karşılama ekranında kabul ettikten sonra ana sayfada, Hakkımızda sayfasında ve ders sayfalarında yüklenir. Giriş veya yönetim sayfalarında yüklenmez. Google çerez yerleştirebilir ve verileri kendi politikası kapsamında işleyebilir (<a href="https://policies.google.com/technologies/ads" rel="noopener" target="_blank">Google reklamlarda verileri nasıl kullanır<span class="sr-only"> (yeni sekmede açılır)</span></a>).</span></li>
+        <li><strong>Discord.</strong> <span class="lang-en">We link to our Discord server. It is a normal link, not an embed. Discord receives nothing from you unless you click it, and then its own policy applies.</span><span class="lang-tr">Discord sunucumuza bağlantı veriyoruz. Bu bir yerleşik içerik değil, normal bir bağlantıdır. Tıklamadıkça Discord sizden hiçbir şey almaz; tıkladığınızda kendi politikası geçerlidir.</span></li>
+        <li><span class="lang-en">Fonts, icons and music are served from this site, not from a third party.</span><span class="lang-tr">Yazı tipleri, simgeler ve müzik üçüncü taraftan değil, bu siteden sunulur.</span></li>
+      </ul>
+
+      <h2 id="cookies"><span class="lang-en">Cookies and browser storage</span><span class="lang-tr">Çerezler ve tarayıcı depolaması</span></h2>
+      <p><span class="lang-en">FinanceHub itself sets no cookies. It saves a few small items in your browser so the site remembers your settings. These are needed for features you use and are not used for tracking, so they do not need consent.</span><span class="lang-tr">FinanceHub kendisi çerez ayarlamaz. Sitenin ayarlarınızı hatırlaması için tarayıcınıza birkaç küçük kayıt yazar. Bunlar kullandığınız özellikler için gereklidir, izleme amacıyla kullanılmaz ve bu nedenle onay gerektirmez.</span></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Browser storage used by FinanceHub">
+        <table class="legal-table">
+          <thead><tr>
+            <th scope="col"><span class="lang-en">Name</span><span class="lang-tr">Ad</span></th>
+            <th scope="col"><span class="lang-en">Purpose</span><span class="lang-tr">Amaç</span></th>
+            <th scope="col"><span class="lang-en">Kept</span><span class="lang-tr">Süre</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td><code>finlearn_theme</code></td><td><span class="lang-en">Light or dark theme</span><span class="lang-tr">Açık veya koyu tema</span></td><td><span class="lang-en">Until you clear site data</span><span class="lang-tr">Site verilerini silene kadar</span></td></tr>
+            <tr><td><code>finlearn_lang</code></td><td><span class="lang-en">English or Turkish</span><span class="lang-tr">İngilizce veya Türkçe</span></td><td><span class="lang-en">Until you clear site data</span><span class="lang-tr">Site verilerini silene kadar</span></td></tr>
+            <tr><td><code>fh_intro_seen</code></td><td><span class="lang-en">Shows the welcome screen once per visit</span><span class="lang-tr">Karşılama ekranını ziyaret başına bir kez gösterir</span></td><td><span class="lang-en">Until you close the tab</span><span class="lang-tr">Sekmeyi kapatana kadar</span></td></tr>
+            <tr><td><code>finlearn_track</code>, <code>finlearn_playing</code>, <code>finlearn_time</code></td><td><span class="lang-en">Remembers the music player's track and position between pages</span><span class="lang-tr">Müzik çaların parçasını ve konumunu sayfalar arasında hatırlar</span></td><td><span class="lang-en">Until you clear site data</span><span class="lang-tr">Site verilerini silene kadar</span></td></tr>
+            <tr><td><code>fh_consent_v1</code></td><td><span class="lang-en">Remembers that you accepted ads and cookies</span><span class="lang-tr">Reklam ve çerezleri kabul ettiğinizi hatırlar</span></td><td><span class="lang-en">About 6 months</span><span class="lang-tr">Yaklaşık 6 ay</span></td></tr>
+            <tr><td><code>firebaseLocalStorageDb</code></td><td><span class="lang-en">Keeps you signed in. Created only if you sign in.</span><span class="lang-tr">Oturumunuzu açık tutar. Yalnızca giriş yaparsanız oluşturulur.</span></td><td><span class="lang-en">Until you sign out</span><span class="lang-tr">Çıkış yapana kadar</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3><span class="lang-en">Advertising cookies (optional)</span><span class="lang-tr">Reklam çerezleri (isteğe bağlı)</span></h3>
+      <p><span class="lang-en">Google AdSense may set its own cookies on your device to show and measure ads. We do not control their names or lifetimes.</span><span class="lang-tr">Google AdSense, reklamları göstermek ve ölçmek için cihazınıza kendi çerezlerini yerleştirebilir. Adları ve süreleri bizim kontrolümüzde değildir.</span></p>
+      <h3><span class="lang-en">Limit or remove cookies</span><span class="lang-tr">Çerezleri sınırlayın veya silin</span></h3>
+      <p><span class="lang-en">You can block or delete cookies in your browser settings, which also stops AdSense cookies. Google also lets you manage ad personalisation at <a href="https://adssettings.google.com" rel="noopener" target="_blank">adssettings.google.com<span class="sr-only"> (opens in a new tab)</span></a>. Blocking cookies does not stop ads from appearing, and the lessons work either way.</span><span class="lang-tr">Çerezleri tarayıcı ayarlarınızdan engelleyebilir veya silebilirsiniz; bu, AdSense çerezlerini de durdurur. Google ayrıca reklam kişiselleştirmesini <a href="https://adssettings.google.com" rel="noopener" target="_blank">adssettings.google.com<span class="sr-only"> (yeni sekmede açılır)</span></a> adresinden yönetmenize izin verir. Çerezleri engellemek reklamların görünmesini engellemez; dersler her durumda çalışır.</span></p>
+
+      <h2 id="basis"><span class="lang-en">Why we may process this data</span><span class="lang-tr">Verileri neden işleyebiliriz</span></h2>
+      <p><span class="lang-en">Sign-in and server data are handled to run the service and keep it secure, which is our legitimate interest and what you ask for when you use the site. Ads are how the free lessons are funded. You accept them when you enter the site, and AdSense cookies are set by Google when ads load. Where Turkish law (KVKK, Law No. 6698) applies, we process data within the grounds in Article 5 of that law.</span><span class="lang-tr">Oturum açma ve sunucu verileri, hizmeti yürütmek ve güvenliğini sağlamak amacıyla işlenir; bu, meşru menfaatimizdir ve siteyi kullanırken talep ettiğiniz şeydir. Reklamlar ücretsiz derslerin finansman kaynağıdır. Siteye girerken bunları kabul edersiniz ve AdSense çerezleri reklamlar yüklendiğinde Google tarafından yerleştirilir. Türk hukukunun (6698 sayılı KVKK) uygulandığı durumlarda veriler bu kanunun 5. maddesindeki sebepler çerçevesinde işlenir.</span></p>
+
+      <h2 id="sharing"><span class="lang-en">Sharing and transfers</span><span class="lang-tr">Paylaşım ve aktarım</span></h2>
+      <p><span class="lang-en">We do not sell your data. It is shared only with the services named above and with authorities when the law requires it. Google may process data outside your country, including outside Turkey and the EEA, under its own safeguards.</span><span class="lang-tr">Verilerinizi satmayız. Yalnızca yukarıda adı geçen hizmetlerle ve yasa gerektirdiğinde yetkili mercilerle paylaşılır. Google, verileri kendi güvenceleri kapsamında ülkeniz dışında, Türkiye ve AEA dışı dahil, işleyebilir.</span></p>
+
+      <h2 id="retention"><span class="lang-en">How long we keep data</span><span class="lang-tr">Verileri ne kadar saklıyoruz</span></h2>
+      <p><span class="lang-en">Browser storage stays on your device until you clear it (see the table above). Sign-in accounts are kept while the account exists and deleted on request. Server logs are kept by our providers for their standard periods.</span><span class="lang-tr">Tarayıcı depolaması, siz silene kadar cihazınızda kalır (yukarıdaki tabloya bakın). Oturum hesapları hesap var olduğu sürece saklanır ve talep üzerine silinir. Sunucu kayıtları, sağlayıcılarımızın standart süreleri boyunca tutulur.</span></p>
+
+      <h2 id="rights"><span class="lang-en">Your rights</span><span class="lang-tr">Haklarınız</span></h2>
+      <p><span class="lang-en">You can ask whether we process data about you, ask for a copy, ask us to correct or delete it, object to its processing, and withdraw consent at any time. Under KVKK Article 11 you also have the right to learn who the data was shared with. Write to <a href="mailto:financehubdestek@gmail.com">financehubdestek@gmail.com</a>. If you are not satisfied, you can complain to your data protection authority (in Turkey, the KVKK Board).</span><span class="lang-tr">Hakkınızda veri işleyip işlemediğimizi sorabilir, bir kopya isteyebilir, verilerin düzeltilmesini veya silinmesini talep edebilir, işlenmesine itiraz edebilir ve rızanızı her an geri çekebilirsiniz. KVKK madde 11 uyarınca verilerin kimlerle paylaşıldığını öğrenme hakkınız da vardır. <a href="mailto:financehubdestek@gmail.com">financehubdestek@gmail.com</a> adresine yazın. Memnun kalmazsanız veri koruma otoritenize (Türkiye'de KVKK Kurulu) şikâyette bulunabilirsiniz.</span></p>
+
+      <h2 id="education"><span class="lang-en">News and general information</span><span class="lang-tr">Haber ve genel bilgi</span></h2>
+      <p><span class="lang-en">Everything on FinanceHub is general news and information. It is not personal financial, investment, tax, or legal advice, and nothing here recommends buying or selling anything. Markets involve risk, and past performance does not guarantee future results. Links to other sites are provided for convenience; their content and privacy practices are not ours. Read our <a href="/financehub/terms">Terms of Use &amp; Disclaimer</a>.</span><span class="lang-tr">FinanceHub'daki her şey genel haber ve bilgi içeriğidir. Kişisel finans, yatırım, vergi veya hukuki tavsiye değildir ve burada hiçbir şeyin alınması veya satılması önerilmez. Piyasalar risk içerir ve geçmiş performans gelecekteki sonuçları garanti etmez. Diğer sitelere bağlantılar kolaylık için verilmiştir; içerikleri ve gizlilik uygulamaları bize ait değildir. <a href="/financehub/terms">Kullanım Koşulları ve Sorumluluk Reddi</a> sayfamızı okuyun.</span></p>
+
+      <h2 id="changes"><span class="lang-en">Changes</span><span class="lang-tr">Değişiklikler</span></h2>
+      <p><span class="lang-en">If we change this page in a way that matters, we will update the date at the top. If we add anything that needs your consent, we will ask first.</span><span class="lang-tr">Bu sayfada önemli bir değişiklik yaparsak üstteki tarihi güncelleriz. Onayınızı gerektiren bir şey eklersek önce sizden izin isteriz.</span></p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <a class="wordmark" href="/financehub/">FinanceHub</a>
+      <p class="disclaimer"><span class="lang-en">FinanceHub publishes finance news and general information. It is not financial, investment, tax or legal advice, and we are not licensed financial advisors. Investing involves risk, including loss of money. <a href="/financehub/terms">Read the full disclaimer</a>.</span><span class="lang-tr">FinanceHub finans haberleri ve genel bilgiler yayımlar. Finansal, yatırım, vergi veya hukuki tavsiye değildir ve lisanslı finansal danışman değiliz. Yatırım, para kaybı dahil risk içerir. <a href="/financehub/terms">Sorumluluk reddinin tamamını okuyun</a>.</span></p>
+    </div>
+    <nav class="footer-lessons" aria-labelledby="fl-h"><h2 id="fl-h"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span></h2><ul><li><a href="/financehub/topic/stocks"><span class="lang-en">How Stocks Work</span><span class="lang-tr">Hisse Senetleri Nasıl Çalışır</span></a></li><li><a href="/financehub/topic/bonds"><span class="lang-en">Bonds Explained</span><span class="lang-tr">Tahviller Açıklandı</span></a></li><li><a href="/financehub/topic/etfs"><span class="lang-en">ETFs &amp; Mutual Funds</span><span class="lang-tr">ETF'ler ve Yatırım Fonları</span></a></li><li><a href="/financehub/topic/investing-basics"><span class="lang-en">Investing Fundamentals</span><span class="lang-tr">Yatırımın Temelleri</span></a></li><li><a href="/financehub/topic/budgeting"><span class="lang-en">Budgeting Basics</span><span class="lang-tr">Bütçeleme Temelleri</span></a></li><li><a href="/financehub/topic/saving"><span class="lang-en">Saving &amp; Emergency Funds</span><span class="lang-tr">Tasarruf ve Acil Durum Fonları</span></a></li><li><a href="/financehub/topic/credit"><span class="lang-en">Credit &amp; Debt</span><span class="lang-tr">Kredi ve Borç</span></a></li><li><a href="/financehub/topic/retirement"><span class="lang-en">Retirement Planning</span><span class="lang-tr">Emeklilik Planlaması</span></a></li><li><a href="/financehub/topic/risk"><span class="lang-en">Risk &amp; Reward</span><span class="lang-tr">Risk ve Getiri</span></a></li><li><a href="/financehub/topic/economy"><span class="lang-en">The Economy &amp; Your Money</span><span class="lang-tr">Ekonomi ve Paranız</span></a></li></ul></nav>
+    <nav class="footer-links" aria-label="Footer"><a href="/financehub/"><span class="lang-en">Home</span><span class="lang-tr">Anasayfa</span></a><a href="/financehub/news/"><span class="lang-en">News</span><span class="lang-tr">Haberler</span></a><a href="/financehub/lessons"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span></a><a href="/financehub/tools"><span class="lang-en">Tools</span><span class="lang-tr">Araçlar</span></a><a href="/financehub/about"><span class="lang-en">About Us</span><span class="lang-tr">Hakkımızda</span></a><a href="https://discord.gg/financehub" target="_blank" rel="noopener">Discord<span class="sr-only"><span class="lang-en"> (opens in a new tab)</span><span class="lang-tr"> (yeni sekmede açılır)</span></span></a><a href="/financehub/privacy"><span class="lang-en">Privacy &amp; Cookies</span><span class="lang-tr">Gizlilik ve Çerezler</span></a><a href="/financehub/terms"><span class="lang-en">Terms &amp; Disclaimer</span><span class="lang-tr">Koşullar ve Sorumluluk Reddi</span></a><a href="/financehub/contact"><span class="lang-en">Contact</span><span class="lang-tr">İletişim</span></a></nav>
+  </div>
+</footer>
+
+
+<div id="music-player" role="group" aria-label="Background music">
+  <button id="music-prev" type="button" aria-label="Previous track"><i class="ph ph-skip-back" aria-hidden="true"></i></button>
+  <button id="music-play" type="button" aria-label="Play background music"><i class="ph ph-play" aria-hidden="true"></i></button>
+  <button id="music-next" type="button" aria-label="Next track"><i class="ph ph-skip-forward" aria-hidden="true"></i></button>
+  <span id="music-track" aria-hidden="true">m1</span>
+</div>
+<script src="/financehub/static/js/music.js"></script>
+
+<script src="/financehub/static/js/firebase-config.js"></script>
+<script type="module" src="/financehub/static/js/auth.js"></script>
+<script src="/financehub/static/js/lang.js"></script>
+<script src="/financehub/static/js/theme.js"></script>
+<script src="/financehub/static/js/consent.js"></script>
+<script src="/financehub/static/js/ui.js"></script>
+<script src="/financehub/static/js/intro.js"></script>
+<script src="/financehub/static/js/v3.js" defer></script>
+</body>
+</html>

@@ -1,16 +1,16 @@
 (function () {
   const TRACKS = [
-    "/static/audio/m1.mp3",
-    "/static/audio/m2.mp3",
-    "/static/audio/m3.mp3",
-    "/static/audio/m4.mp3",
+    "/financehub/static/audio/m1.mp3",
+    "/financehub/static/audio/m2.mp3",
+    "/financehub/static/audio/m3.mp3",
+    "/financehub/static/audio/m4.mp3",
   ];
   const TRACK_LABELS = ["m1", "m2", "m3", "m4"];
   const VOLUME = 0.25; // soft background level
 
   const audio = new Audio();
   audio.volume = VOLUME;
-  audio.preload = "auto";
+  audio.preload = "none"; // nothing downloads until the visitor presses play
 
   let trackIndex = parseInt(localStorage.getItem("finlearn_track") || "0", 10);
   let shouldPlay = localStorage.getItem("finlearn_playing") === "true";
@@ -34,7 +34,9 @@
   function updatePlayButton() {
     const btn = document.getElementById("music-play");
     if (!btn) return;
-    btn.innerHTML = shouldPlay ? "&#10074;&#10074;" : "&#9658;"; // pause / play glyphs
+    btn.innerHTML = shouldPlay
+      ? '<i class="ph ph-pause" aria-hidden="true"></i>'
+      : '<i class="ph ph-play" aria-hidden="true"></i>';
     btn.classList.toggle("playing", shouldPlay);
     btn.setAttribute("aria-label", shouldPlay ? "Pause background music" : "Play background music");
   }

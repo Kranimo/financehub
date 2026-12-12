@@ -1,0 +1,7 @@
+{
+  "category": "markets",
+  "title": { "en": "TEST: Buy now, this stock is guaranteed to double!", "tr": "" },
+  "summary": { "en": "You should buy before it is too late!", "tr": "" },
+  "body": [ { "en": "Strong buy. Price target doubled. Risk-free money.", "tr": "" } ],
+  "sources": [ { "name": "Example", "url": "https://example.com/story" } ]
+}

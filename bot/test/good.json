@@ -1,0 +1,46 @@
+{
+  "category": "central-banks",
+  "title": {
+    "en": "TEST: Central bank keeps its policy rate unchanged",
+    "tr": "TEST: Merkez bankası politika faizini sabit tuttu"
+  },
+  "summary": {
+    "en": "A test story used to check the publishing pipeline. It is not real news.",
+    "tr": "Yayın sürecini denemek için kullanılan bir test haberi. Gerçek bir haber değildir."
+  },
+  "body": [
+    {
+      "en": "This paragraph exists only to test the FinanceHub news robot. It describes an imaginary decision by an imaginary central bank to keep its main interest rate where it was at its latest meeting, and it should never appear on the live site as real news.",
+      "tr": "Bu paragraf yalnızca FinanceHub haber robotunu denemek için vardır. Hayali bir merkez bankasının son toplantısında ana faiz oranını olduğu yerde bırakma yönündeki hayali bir kararını anlatır ve canlı sitede asla gerçek haber olarak görünmemelidir."
+    },
+    {
+      "en": "In a real story, this part would explain what the policy rate is, why the bank said it held it steady, and what the decision usually means for loan and deposit rates for households and businesses, in plain language and with dates.",
+      "tr": "Gerçek bir haberde bu bölüm politika faizinin ne olduğunu, bankanın onu neden sabit tuttuğunu söylediğini ve kararın haneler ile işletmeler için kredi ve mevduat faizleri açısından genellikle ne anlama geldiğini sade bir dille ve tarihlerle açıklardı."
+    },
+    {
+      "en": "It would also mention what the bank said about inflation and when the next meeting is scheduled, and it would link to the official statement so readers can check every number for themselves.",
+      "tr": "Ayrıca bankanın enflasyon hakkında ne söylediğine ve bir sonraki toplantının ne zaman planlandığına değinir, okurların her rakamı kendileri kontrol edebilmesi için resmi açıklamaya bağlantı verirdi."
+    },
+    {
+      "en": "Readers who want to understand the background can follow the related lessons below, which explain how interest rates move through the economy and what a central bank is responsible for, without telling anyone what to do with their own money.",
+      "tr": "Arka planı anlamak isteyen okurlar, faiz oranlarının ekonomiye nasıl yansıdığını ve bir merkez bankasının nelerden sorumlu olduğunu, kimseye kendi parasıyla ne yapması gerektiğini söylemeden anlatan aşağıdaki ilgili dersleri takip edebilir."
+    }
+  ],
+  "keyPoints": [
+    {
+      "en": "Test only.",
+      "tr": "Yalnızca test."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Federal Reserve press releases",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm"
+    }
+  ],
+  "relatedLessons": [
+    "how-do-interest-rates-affect-the-economy",
+    "what-is-a-central-bank",
+    "not-a-real-lesson"
+  ]
+}

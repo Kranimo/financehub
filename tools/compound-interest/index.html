@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add("js");
+    var saved = null;
+    try { saved = localStorage.getItem("finlearn_theme"); } catch (e) {}
+    if (saved !== "dark" && saved !== "light") {
+      saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    d.setAttribute("data-theme", saved);
+    var lang = null;
+    try { lang = localStorage.getItem("finlearn_lang"); } catch (e) {}
+    lang = lang === "tr" ? "tr" : "en";
+    d.setAttribute("data-lang", lang);
+    d.setAttribute("lang", lang);
+    try {
+      if (!sessionStorage.getItem("fh_intro_seen") && !/^\/financehub\/(admin|login)(\/|$)/.test(location.pathname) && !/Googlebot|Mediapartners-Google|AdsBot-Google|bingbot/i.test(navigator.userAgent)) {
+        d.classList.add("fh-intro-on");
+        setTimeout(function () { if (!window.__fhIntro) d.classList.remove("fh-intro-on"); }, 3000);
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-adsense-account" content="ca-pub-3031353487076105">
+<title data-en="Compound Growth Calculator | FinanceHub" data-tr="Bileşik Getiri Hesaplayıcı | FinanceHub">Compound Growth Calculator | FinanceHub</title>
+<meta name="description" content="See how a starting amount and regular monthly savings can grow over time.">
+<meta name="theme-color" content="#f2f5f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#061a1e" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/financehub/static/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/financehub/static/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/financehub/static/favicon/apple-touch-icon.png">
+<link rel="shortcut icon" href="/financehub/static/favicon/favicon.ico">
+<link rel="preload" href="/financehub/static/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/financehub/static/fonts/Baleday.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="/financehub/static/icons/phosphor.css">
+<link rel="stylesheet" href="/financehub/static/css/site.css">
+<link rel="stylesheet" href="/financehub/static/css/intro.css">
+<link rel="stylesheet" href="/financehub/static/css/v3.css">
+<script type="text/plain" data-fh-ads async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3031353487076105" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main"><span class="lang-en">Skip to content</span><span class="lang-tr">İçeriğe geç</span></a>
+<div class="topbar"><div class="container"><span class="tb-date" data-today></span><ul class="tb-rates" data-rates aria-label="Exchange rates (TCMB)"></ul><span class="tb-note"><span class="lang-en">Updated every morning</span><span class="lang-tr">Her sabah güncellenir</span></span></div></div>
+<header class="site-header">
+  <div class="container">
+    <a class="wordmark" href="/financehub/" aria-label="FinanceHub">FinanceHub</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/financehub/news/"><span class="lang-en">News</span><span class="lang-tr">Haberler</span></a><a href="/financehub/lessons"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span></a><a href="/financehub/tools" class="active" aria-current="page"><span class="lang-en">Tools</span><span class="lang-tr">Araçlar</span></a><a href="/financehub/about"><span class="lang-en">About Us</span><span class="lang-tr">Hakkımızda</span></a>
+      
+      <a href="https://discord.gg/financehub" target="_blank" rel="noopener"><span class="lang-en">Discord</span><span class="lang-tr">Discord</span><span class="sr-only"><span class="lang-en"> (opens in a new tab)</span><span class="lang-tr"> (yeni sekmede açılır)</span></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+    </nav>
+    <div class="header-actions">
+      <span id="nav-auth-slot"></span>
+      <button id="lang-toggle" class="icon-btn" type="button" aria-label="Türkçeye geç"><i class="ph ph-globe-simple" aria-hidden="true"></i><span class="lang-code">TR</span></button>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch theme"><i class="ph ph-moon" aria-hidden="true"></i></button>
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><i class="ph ph-list" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<nav class="section-nav" aria-label="News sections"><div class="container"><a href="/financehub/news/"><span class="lang-en">Latest</span><span class="lang-tr">Son haberler</span></a><a href="/financehub/news/?cat=economy"><span class="lang-en">Economy</span><span class="lang-tr">Ekonomi</span></a><a href="/financehub/news/?cat=markets"><span class="lang-en">Markets</span><span class="lang-tr">Piyasalar</span></a><a href="/financehub/news/?cat=central-banks"><span class="lang-en">Central banks</span><span class="lang-tr">Merkez bankaları</span></a><a href="/financehub/news/?cat=turkey"><span class="lang-en">Turkey</span><span class="lang-tr">Türkiye</span></a><a href="/financehub/news/?cat=world"><span class="lang-en">World</span><span class="lang-tr">Dünya</span></a><a href="/financehub/news/?cat=personal-finance"><span class="lang-en">Personal finance</span><span class="lang-tr">Kişisel finans</span></a><span class="sn-sep" aria-hidden="true"></span><a href="/financehub/lessons"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span></a><a href="/financehub/tools"><span class="lang-en">Tools</span><span class="lang-tr">Araçlar</span></a></div></nav>
+<nav id="mobile-menu" class="mobile-menu" aria-label="Mobile">
+  <a href="/financehub/"><span class="lang-en">Home</span><span class="lang-tr">Anasayfa</span><i class="ph ph-caret-right" aria-hidden="true"></i></a>
+  <a href="/financehub/news/"><span class="lang-en">News</span><span class="lang-tr">Haberler</span><i class="ph ph-caret-right" aria-hidden="true"></i></a><a href="/financehub/lessons"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span><i class="ph ph-caret-right" aria-hidden="true"></i></a><a href="/financehub/tools" class="active" aria-current="page"><span class="lang-en">Tools</span><span class="lang-tr">Araçlar</span><i class="ph ph-caret-right" aria-hidden="true"></i></a><a href="/financehub/about"><span class="lang-en">About Us</span><span class="lang-tr">Hakkımızda</span><i class="ph ph-caret-right" aria-hidden="true"></i></a>
+  
+  <a href="https://discord.gg/financehub" target="_blank" rel="noopener"><span class="lang-en">Discord</span><span class="lang-tr">Discord</span><span class="sr-only"><span class="lang-en"> (opens in a new tab)</span><span class="lang-tr"> (yeni sekmede açılır)</span></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+</nav>
+
+<aside id="ad-sidebar" aria-label="Advertisement" hidden>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-3031353487076105"
+       data-ad-slot="7295188541"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</aside>
+
+<main id="main">
+  <section class="page-intro">
+    <div class="container">
+      <h1 class="enter"><span class="lang-en">Compound Growth Calculator</span><span class="lang-tr">Bileşik Getiri Hesaplayıcı</span></h1>
+      <p class="enter" style="--i:1"><span class="lang-en">See how a starting amount and regular monthly savings can grow over time.</span><span class="lang-tr">Başlangıç tutarının ve düzenli aylık birikimin zaman içinde nasıl büyüyebileceğini görün.</span></p>
+    </div>
+  </section>
+
+  <section class="calc-section" aria-label="Compound Growth Calculator">
+    <div class="container">
+      <div class="calc" data-calc="compound">
+        <form class="calc-form" novalidate>
+          <h2 class="calc-h"><span class="lang-en">Your numbers</span><span class="lang-tr">Rakamlarınız</span></h2>
+          <div class="field">
+            <label for="f-initial"><span class="lang-en">Starting amount</span><span class="lang-tr">Başlangıç tutarı</span></label>
+            <input type="number" id="f-initial" name="initial" inputmode="decimal" min="0" step="any" value="1000">
+            
+          </div>
+          <div class="field">
+            <label for="f-monthly"><span class="lang-en">Monthly contribution</span><span class="lang-tr">Aylık katkı</span></label>
+            <input type="number" id="f-monthly" name="monthly" inputmode="decimal" min="0" step="any" value="100">
+            
+          </div>
+          <div class="field">
+            <label for="f-rate"><span class="lang-en">Yearly return (%)</span><span class="lang-tr">Yıllık getiri (%)</span></label>
+            <input type="number" id="f-rate" name="rate" inputmode="decimal" min="0" step="0.1" value="5" aria-describedby="f-rate-h">
+            <p class="help" id="f-rate-h"><span class="lang-en">A made-up rate for illustration. Real returns vary and can be negative.</span><span class="lang-tr">Gösterim için uydurma bir orandır. Gerçek getiriler değişir ve negatif olabilir.</span></p>
+          </div>
+          <div class="field">
+            <label for="f-years"><span class="lang-en">Number of years</span><span class="lang-tr">Yıl sayısı</span></label>
+            <input type="number" id="f-years" name="years" inputmode="decimal" min="0" step="any" value="10">
+            
+          </div>
+          <div class="field">
+            <label for="f-infl"><span class="lang-en">Expected yearly inflation (%), optional</span><span class="lang-tr">Beklenen yıllık enflasyon (%), isteğe bağlı</span></label>
+            <input type="number" id="f-infl" name="inflation" inputmode="decimal" min="0" step="0.1" value="0">
+            
+          </div>
+          <div class="field">
+            <label for="cur"><span class="lang-en">Currency symbol (optional)</span><span class="lang-tr">Para birimi simgesi (isteğe bağlı)</span></label>
+            <select id="cur" name="cur"><option value="">–</option><option value="₺">₺</option><option value="$">$</option><option value="€">€</option><option value="£">£</option></select>
+          </div>
+        </form>
+        <div class="calc-out" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="legal">
+    <div class="container">
+      <h2><span class="lang-en">How it works</span><span class="lang-tr">Nasıl çalışır</span></h2>
+      <p><span class="lang-en">Each month the calculator adds your contribution and then applies one month of growth to the whole balance. Repeating this for every month shows how earlier growth starts to earn growth of its own, which is the effect behind compound interest. The yearly return you enter is divided by twelve for each month.</span><span class="lang-tr">Hesaplayıcı her ay katkınızı ekler ve ardından tüm bakiyeye bir aylık büyüme uygular. Bunu her ay tekrarlamak, önceki büyümenin kendi büyümesini nasıl kazanmaya başladığını gösterir; bileşik faizin ardındaki etki budur. Girdiğiniz yıllık getiri her ay için on ikiye bölünür.</span></p>
+      <h2><span class="lang-en">An example</span><span class="lang-tr">Bir örnek</span></h2>
+      <p><span class="lang-en">With 1,000 units and no monthly contribution, growing 5 percent a year for 10 years, the balance reaches about 1,647 units. If you also add 100 units every month for the same 10 years, it reaches about 17,175 units, of which 13,000 is money you put in and about 4,175 is growth.</span><span class="lang-tr">1.000 birim ve aylık katkı olmadan, yıllık yüzde 5 büyüyerek 10 yılda bakiye yaklaşık 1.647 birime ulaşır. Aynı 10 yıl boyunca her ay 100 birim de eklerseniz yaklaşık 17.175 birime ulaşır; bunun 13.000'i sizin yatırdığınız para, yaklaşık 4.175'i büyümedir.</span></p>
+      <h2><span class="lang-en">Things to keep in mind</span><span class="lang-tr">Aklınızda bulunsun</span></h2>
+      <ul>
+        <li><span class="lang-en">Real investments rise and fall. A steady yearly return is a simplification, and nothing is guaranteed.</span><span class="lang-tr">Gerçek yatırımlar inip çıkar. Sabit bir yıllık getiri bir basitleştirmedir ve hiçbir şey garanti değildir.</span></li>
+        <li><span class="lang-en">Fees and taxes are not included, and they reduce what you keep.</span><span class="lang-tr">Ücretler ve vergiler dahil değildir ve elinizde kalanı azaltır.</span></li>
+        <li><span class="lang-en">Use the inflation box to see the result in today's money. Prices usually rise over time, so the same number buys less in the future.</span><span class="lang-tr">Sonucu bugünkü paranın değeriyle görmek için enflasyon kutusunu kullanın. Fiyatlar genellikle zamanla artar; aynı sayı gelecekte daha az şey alır.</span></li>
+        <li><span class="lang-en">Starting earlier and staying longer usually matters more than the exact rate.</span><span class="lang-tr">Daha erken başlamak ve daha uzun kalmak çoğunlukla kesin orandan daha önemlidir.</span></li>
+      </ul>
+      <h2><span class="lang-en">Related lessons</span><span class="lang-tr">İlgili dersler</span></h2>
+      <ul><li><a href="/financehub/topic/what-is-compound-interest"><span class="lang-en">What is compound interest?</span><span class="lang-tr">Bileşik faiz nedir?</span></a></li><li><a href="/financehub/topic/how-does-compound-interest-work"><span class="lang-en">How does compound interest work?</span><span class="lang-tr">Bileşik faiz nasıl işler?</span></a></li><li><a href="/financehub/topic/what-is-inflation"><span class="lang-en">What is inflation?</span><span class="lang-tr">Enflasyon nedir?</span></a></li><li><a href="/financehub/topic/how-can-i-become-financially-independent"><span class="lang-en">How can I become financially independent?</span><span class="lang-tr">Finansal bağımsızlığa nasıl ulaşabilirim?</span></a></li></ul>
+      <aside class="lesson-note"><i class="ph ph-warning-circle" aria-hidden="true"></i><p><span class="lang-en">This calculator is an illustration for learning. It is not financial, tax or legal advice and it does not predict what will happen to your money. Everything you type stays in your browser: nothing is sent or saved. <a href="/financehub/terms">Read the full disclaimer</a>.</span><span class="lang-tr">Bu hesaplayıcı öğrenmek için bir gösterimdir. Finansal, vergi veya hukuki tavsiye değildir ve paranıza ne olacağını tahmin etmez. Yazdığınız her şey tarayıcınızda kalır: hiçbir şey gönderilmez veya kaydedilmez. <a href="/financehub/terms">Sorumluluk reddinin tamamını okuyun</a>.</span></p></aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <a class="wordmark" href="/financehub/">FinanceHub</a>
+      <p class="disclaimer"><span class="lang-en">FinanceHub publishes finance news and general information. It is not financial, investment, tax or legal advice, and we are not licensed financial advisors. Investing involves risk, including loss of money. <a href="/financehub/terms">Read the full disclaimer</a>.</span><span class="lang-tr">FinanceHub finans haberleri ve genel bilgiler yayımlar. Finansal, yatırım, vergi veya hukuki tavsiye değildir ve lisanslı finansal danışman değiliz. Yatırım, para kaybı dahil risk içerir. <a href="/financehub/terms">Sorumluluk reddinin tamamını okuyun</a>.</span></p>
+    </div>
+    <nav class="footer-lessons" aria-labelledby="fl-h"><h2 id="fl-h"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span></h2><ul><li><a href="/financehub/topic/stocks"><span class="lang-en">How Stocks Work</span><span class="lang-tr">Hisse Senetleri Nasıl Çalışır</span></a></li><li><a href="/financehub/topic/bonds"><span class="lang-en">Bonds Explained</span><span class="lang-tr">Tahviller Açıklandı</span></a></li><li><a href="/financehub/topic/etfs"><span class="lang-en">ETFs &amp; Mutual Funds</span><span class="lang-tr">ETF'ler ve Yatırım Fonları</span></a></li><li><a href="/financehub/topic/investing-basics"><span class="lang-en">Investing Fundamentals</span><span class="lang-tr">Yatırımın Temelleri</span></a></li><li><a href="/financehub/topic/budgeting"><span class="lang-en">Budgeting Basics</span><span class="lang-tr">Bütçeleme Temelleri</span></a></li><li><a href="/financehub/topic/saving"><span class="lang-en">Saving &amp; Emergency Funds</span><span class="lang-tr">Tasarruf ve Acil Durum Fonları</span></a></li><li><a href="/financehub/topic/credit"><span class="lang-en">Credit &amp; Debt</span><span class="lang-tr">Kredi ve Borç</span></a></li><li><a href="/financehub/topic/retirement"><span class="lang-en">Retirement Planning</span><span class="lang-tr">Emeklilik Planlaması</span></a></li><li><a href="/financehub/topic/risk"><span class="lang-en">Risk &amp; Reward</span><span class="lang-tr">Risk ve Getiri</span></a></li><li><a href="/financehub/topic/economy"><span class="lang-en">The Economy &amp; Your Money</span><span class="lang-tr">Ekonomi ve Paranız</span></a></li></ul></nav>
+    <nav class="footer-links" aria-label="Footer"><a href="/financehub/"><span class="lang-en">Home</span><span class="lang-tr">Anasayfa</span></a><a href="/financehub/news/"><span class="lang-en">News</span><span class="lang-tr">Haberler</span></a><a href="/financehub/lessons"><span class="lang-en">Lessons</span><span class="lang-tr">Dersler</span></a><a href="/financehub/tools" class="active" aria-current="page"><span class="lang-en">Tools</span><span class="lang-tr">Araçlar</span></a><a href="/financehub/about"><span class="lang-en">About Us</span><span class="lang-tr">Hakkımızda</span></a><a href="https://discord.gg/financehub" target="_blank" rel="noopener">Discord<span class="sr-only"><span class="lang-en"> (opens in a new tab)</span><span class="lang-tr"> (yeni sekmede açılır)</span></span></a><a href="/financehub/privacy"><span class="lang-en">Privacy &amp; Cookies</span><span class="lang-tr">Gizlilik ve Çerezler</span></a><a href="/financehub/terms"><span class="lang-en">Terms &amp; Disclaimer</span><span class="lang-tr">Koşullar ve Sorumluluk Reddi</span></a><a href="/financehub/contact"><span class="lang-en">Contact</span><span class="lang-tr">İletişim</span></a></nav>
+  </div>
+</footer>
+
+
+<div id="music-player" role="group" aria-label="Background music">
+  <button id="music-prev" type="button" aria-label="Previous track"><i class="ph ph-skip-back" aria-hidden="true"></i></button>
+  <button id="music-play" type="button" aria-label="Play background music"><i class="ph ph-play" aria-hidden="true"></i></button>
+  <button id="music-next" type="button" aria-label="Next track"><i class="ph ph-skip-forward" aria-hidden="true"></i></button>
+  <span id="music-track" aria-hidden="true">m1</span>
+</div>
+<script src="/financehub/static/js/music.js"></script>
+
+<script src="/financehub/static/js/firebase-config.js"></script>
+<script type="module" src="/financehub/static/js/auth.js"></script>
+<script src="/financehub/static/js/calculators.js" defer></script>
+<script src="/financehub/static/js/lang.js"></script>
+<script src="/financehub/static/js/theme.js"></script>
+<script src="/financehub/static/js/consent.js"></script>
+<script src="/financehub/static/js/ui.js"></script>
+<script src="/financehub/static/js/intro.js"></script>
+<script src="/financehub/static/js/v3.js" defer></script>
+</body>
+</html>

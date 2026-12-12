@@ -1,0 +1,19 @@
+{
+  "_note": "Feeds the robot reads every morning. 'official' sources are preferred. Pages (type: page) have no RSS; the robot opens them with web fetch.",
+  "rates": { "name": "TCMB indicative exchange rates", "url": "https://www.tcmb.gov.tr/kurlar/today.xml" },
+  "official": [
+    { "name": "Federal Reserve press releases", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "lang": "en" },
+    { "name": "European Central Bank press releases", "url": "https://www.ecb.europa.eu/rss/press.html", "lang": "en" },
+    { "name": "BIS central bank speeches", "url": "https://www.bis.org/doclist/cbspeeches.rss", "lang": "en" },
+    { "name": "TCMB press releases (Central Bank of the Republic of Türkiye)", "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Duyurular/Basin", "lang": "tr", "type": "page" },
+    { "name": "TÜİK (Turkish Statistical Institute) news bulletins", "url": "https://data.tuik.gov.tr/Kategori/GetKategori?p=enflasyon-ve-fiyat-106&dil=1", "lang": "tr", "type": "page" }
+  ],
+  "news": [
+    { "name": "BBC News Business", "url": "https://feeds.bbci.co.uk/news/business/rss.xml", "lang": "en" },
+    { "name": "The Guardian Business", "url": "https://www.theguardian.com/uk/business/rss", "lang": "en" },
+    { "name": "CNBC Economy", "url": "https://www.cnbc.com/id/20910258/device/rss/rss.html", "lang": "en" },
+    { "name": "Anadolu Ajansı Ekonomi", "url": "https://www.aa.com.tr/tr/rss/default?cat=ekonomi", "lang": "tr" },
+    { "name": "Bloomberg HT", "url": "https://www.bloomberght.com/rss", "lang": "tr" },
+    { "name": "TRT Haber Ekonomi", "url": "https://www.trthaber.com/ekonomi_articles.rss", "lang": "tr" }
+  ]
+}

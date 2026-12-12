@@ -1,0 +1,94 @@
+<main id="main" class="admin">
+  <div class="container">
+    <div data-admin-state="loading" class="admin-state">
+      <div class="skeleton"><span class="sk" style="display:block;height:40px;width:40%;margin-bottom:18px"></span><span class="sk" style="display:block;height:16px;width:80%;margin-bottom:10px"></span></div>
+    </div>
+    <div data-admin-state="signed-out" class="admin-state gate" hidden>
+      <i class="ph ph-lock-key" aria-hidden="true"></i>
+      <h1><span class="lang-en">Sign in to manage news</span><span class="lang-tr">Haberleri yönetmek için giriş yapın</span></h1>
+      <a class="btn btn-primary" href="/login"><span class="lang-en">Sign in</span><span class="lang-tr">Giriş yap</span></a>
+    </div>
+    <div data-admin-state="denied" class="admin-state gate" hidden>
+      <i class="ph ph-prohibit" aria-hidden="true"></i>
+      <h1><span class="lang-en">You don't have access</span><span class="lang-tr">Erişiminiz yok</span></h1>
+      <p><span class="lang-en">Only admins can manage news.</span><span class="lang-tr">Haberleri yalnızca yöneticiler yönetebilir.</span></p>
+    </div>
+    <div data-admin-state="error" class="admin-state gate" hidden role="alert">
+      <i class="ph ph-warning-circle" aria-hidden="true"></i>
+      <h1><span class="lang-en">Couldn't load news</span><span class="lang-tr">Haberler yüklenemedi</span></h1>
+      <p id="error-detail"></p>
+      <button class="btn btn-primary" type="button" id="retry-btn"><span class="lang-en">Try again</span><span class="lang-tr">Tekrar dene</span></button>
+    </div>
+
+    <div data-admin-state="ready" hidden>
+      <div class="admin-head">
+        <div>
+          <h1><span class="lang-en">News</span><span class="lang-tr">Haberler</span></h1>
+          <p><span class="lang-en">The daily robot publishes new stories automatically. Stories that fail a safety check wait in Drafts. You can write, edit, publish, hide or delete any story.</span><span class="lang-tr">Günlük robot yeni haberleri otomatik yayınlar. Güvenlik kontrolünden geçemeyen haberler Taslaklar'da bekler. Her haberi yazabilir, düzenleyebilir, yayınlayabilir, gizleyebilir veya silebilirsiniz.</span></p>
+        </div>
+        <div class="admin-head-actions">
+          <a class="btn btn-ghost" href="/admin"><span class="lang-en">Lessons admin</span><span class="lang-tr">Ders yönetimi</span></a>
+          <button class="btn btn-primary" type="button" id="new-story"><i class="ph ph-plus" aria-hidden="true"></i><span class="lang-en">New story</span><span class="lang-tr">Yeni haber</span></button>
+        </div>
+      </div>
+      <div class="chip-row news-tabs" role="group" aria-label="Story status">
+        <button type="button" class="chip-btn" data-tab="published" aria-pressed="true"><span class="lang-en">Published</span><span class="lang-tr">Yayında</span> (<span class="n">0</span>)</button>
+        <button type="button" class="chip-btn" data-tab="draft" aria-pressed="false"><span class="lang-en">Drafts</span><span class="lang-tr">Taslaklar</span> (<span class="n">0</span>)</button>
+        <button type="button" class="chip-btn" data-tab="hidden" aria-pressed="false"><span class="lang-en">Hidden</span><span class="lang-tr">Gizli</span> (<span class="n">0</span>)</button>
+      </div>
+      <ul id="news-admin-list" class="admin-rows" aria-live="polite"></ul>
+    </div>
+  </div>
+</main>
+
+<dialog id="news-editor" class="sheet" aria-labelledby="ne-title">
+  <form id="news-form" novalidate>
+    <div class="sheet-head">
+      <h2 id="ne-title"></h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close"><i class="ph ph-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="sheet-body">
+      <fieldset>
+        <legend><span class="lang-en">Story</span><span class="lang-tr">Haber</span></legend>
+        <div class="field"><label for="nf-category"><span class="lang-en">Category</span><span class="lang-tr">Kategori</span></label><select id="nf-category"></select></div>
+      </fieldset>
+      <fieldset>
+        <legend>English</legend>
+        <div class="field"><label for="nf-title-en"><span class="lang-en">Title</span><span class="lang-tr">Başlık</span></label><input type="text" id="nf-title-en"></div>
+        <div class="field"><label for="nf-summary-en"><span class="lang-en">Summary (one sentence)</span><span class="lang-tr">Özet (tek cümle)</span></label><textarea id="nf-summary-en" rows="2"></textarea></div>
+        <div class="field"><label for="nf-body-en"><span class="lang-en">Text</span><span class="lang-tr">Metin</span></label><textarea id="nf-body-en" rows="8" aria-describedby="nf-body-help"></textarea><span class="help" id="nf-body-help"><span class="lang-en">Leave an empty line between paragraphs.</span><span class="lang-tr">Paragraflar arasında boş satır bırakın.</span></span></div>
+        <div class="field"><label for="nf-kp-en"><span class="lang-en">Key points (one per line)</span><span class="lang-tr">Öne çıkanlar (her satıra bir tane)</span></label><textarea id="nf-kp-en" rows="3"></textarea></div>
+      </fieldset>
+      <fieldset>
+        <legend>Türkçe</legend>
+        <div class="field"><label for="nf-title-tr"><span class="lang-en">Title</span><span class="lang-tr">Başlık</span></label><input type="text" id="nf-title-tr"></div>
+        <div class="field"><label for="nf-summary-tr"><span class="lang-en">Summary</span><span class="lang-tr">Özet</span></label><textarea id="nf-summary-tr" rows="2"></textarea></div>
+        <div class="field"><label for="nf-body-tr"><span class="lang-en">Text</span><span class="lang-tr">Metin</span></label><textarea id="nf-body-tr" rows="8"></textarea></div>
+        <div class="field"><label for="nf-kp-tr"><span class="lang-en">Key points</span><span class="lang-tr">Öne çıkanlar</span></label><textarea id="nf-kp-tr" rows="3"></textarea></div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="lang-en">Sources and links</span><span class="lang-tr">Kaynaklar ve bağlantılar</span></legend>
+        <div class="field"><label for="nf-sources"><span class="lang-en">Sources (one per line: Name | https://link)</span><span class="lang-tr">Kaynaklar (her satıra: Ad | https://bağlantı)</span></label><textarea id="nf-sources" rows="3" spellcheck="false"></textarea></div>
+        <div class="field"><label for="nf-lessons"><span class="lang-en">Related lessons (hold Ctrl to pick several)</span><span class="lang-tr">İlgili dersler (birden fazla seçmek için Ctrl'ye basılı tutun)</span></label><select id="nf-lessons" multiple size="6"></select></div>
+      </fieldset>
+    </div>
+    <div class="sheet-foot">
+      <p class="login-error" id="nf-error" role="alert"></p>
+      <button type="button" class="btn btn-ghost" data-save="draft"><span class="lang-en">Save as draft</span><span class="lang-tr">Taslak kaydet</span></button>
+      <button type="button" class="btn btn-primary" data-save="publish"><i class="ph ph-check" aria-hidden="true"></i><span class="lang-en">Publish</span><span class="lang-tr">Yayınla</span></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="news-confirm" class="confirm" aria-labelledby="nd-title">
+  <form method="dialog">
+    <h2 id="nd-title"><span class="lang-en">Delete this story?</span><span class="lang-tr">Bu haber silinsin mi?</span></h2>
+    <p><strong id="nd-name"></strong></p>
+    <p><span class="lang-en">This can't be undone. To take it off the site but keep it, use Hide instead.</span><span class="lang-tr">Bu geri alınamaz. Siteden kaldırıp saklamak için bunun yerine Gizle'yi kullanın.</span></p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" value="cancel"><span class="lang-en">Cancel</span><span class="lang-tr">İptal</span></button>
+      <button class="btn btn-danger" value="confirm"><i class="ph ph-trash" aria-hidden="true"></i><span class="lang-en">Delete story</span><span class="lang-tr">Haberi sil</span></button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>

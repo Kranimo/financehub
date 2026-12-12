@@ -1,0 +1,84 @@
+/* Phosphor Icons (regular), MIT licensed, https://phosphoricons.com
+   Only the classes this site uses are listed. */
+@font-face {
+  font-family: "Phosphor";
+  src: url("./Phosphor.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+.ph {
+  font-family: "Phosphor" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  letter-spacing: 0;
+  display: inline-block;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.ph.ph-arrow-down:before { content: "\e03e"; }
+.ph.ph-arrow-left:before { content: "\e058"; }
+.ph.ph-arrow-right:before { content: "\e06c"; }
+.ph.ph-arrow-up:before { content: "\e08e"; }
+.ph.ph-arrow-up-right:before { content: "\e092"; }
+.ph.ph-bank:before { content: "\e0b4"; }
+.ph.ph-basket:before { content: "\e964"; }
+.ph.ph-book-open-text:before { content: "\e8f2"; }
+.ph.ph-books:before { content: "\e758"; }
+.ph.ph-briefcase:before { content: "\e0ee"; }
+.ph.ph-buildings:before { content: "\e102"; }
+.ph.ph-calculator:before { content: "\e538"; }
+.ph.ph-caret-right:before { content: "\e13a"; }
+.ph.ph-chart-line-up:before { content: "\e156"; }
+.ph.ph-chart-pie-slice:before { content: "\e15a"; }
+.ph.ph-check:before { content: "\e182"; }
+.ph.ph-check-circle:before { content: "\e184"; }
+.ph.ph-coins:before { content: "\e78e"; }
+.ph.ph-compass:before { content: "\e1c8"; }
+.ph.ph-credit-card:before { content: "\e1d2"; }
+.ph.ph-currency-circle-dollar:before { content: "\e54c"; }
+.ph.ph-download-simple:before { content: "\e20c"; }
+.ph.ph-eye:before { content: "\e220"; }
+.ph.ph-gear-six:before { content: "\e272"; }
+.ph.ph-gift:before { content: "\e276"; }
+.ph.ph-globe-hemisphere-west:before { content: "\e28c"; }
+.ph.ph-globe-simple:before { content: "\e28e"; }
+.ph.ph-graduation-cap:before { content: "\e62c"; }
+.ph.ph-hand-coins:before { content: "\ea8c"; }
+.ph.ph-house:before { content: "\e2c2"; }
+.ph.ph-lightbulb:before { content: "\e2dc"; }
+.ph.ph-list:before { content: "\e2f0"; }
+.ph.ph-lock-key:before { content: "\e2fe"; }
+.ph.ph-magnifying-glass:before { content: "\e30c"; }
+.ph.ph-moon:before { content: "\e330"; }
+.ph.ph-newspaper:before { content: "\e344"; }
+.ph.ph-note-blank:before { content: "\e34a"; }
+.ph.ph-pause:before { content: "\e39e"; }
+.ph.ph-pencil-simple:before { content: "\e3b4"; }
+.ph.ph-pencil-simple-line:before { content: "\ebc6"; }
+.ph.ph-percent:before { content: "\e3b6"; }
+.ph.ph-piggy-bank:before { content: "\ea04"; }
+.ph.ph-plant:before { content: "\ebae"; }
+.ph.ph-play:before { content: "\e3d0"; }
+.ph.ph-plus:before { content: "\e3d4"; }
+.ph.ph-prohibit:before { content: "\e3de"; }
+.ph.ph-receipt:before { content: "\e3ec"; }
+.ph.ph-scales:before { content: "\e750"; }
+.ph.ph-scroll:before { content: "\eb7a"; }
+.ph.ph-shield-check:before { content: "\e40c"; }
+.ph.ph-sign-out:before { content: "\e42a"; }
+.ph.ph-skip-back:before { content: "\e5a4"; }
+.ph.ph-skip-forward:before { content: "\e5a6"; }
+.ph.ph-sun:before { content: "\e472"; }
+.ph.ph-sun-horizon:before { content: "\e5b6"; }
+.ph.ph-target:before { content: "\e47c"; }
+.ph.ph-trash:before { content: "\e4a6"; }
+.ph.ph-trend-down:before { content: "\e4ac"; }
+.ph.ph-trend-up:before { content: "\e4ae"; }
+.ph.ph-wallet:before { content: "\e68a"; }
+.ph.ph-warning-circle:before { content: "\e4e2"; }
+.ph.ph-x:before { content: "\e4f6"; }
